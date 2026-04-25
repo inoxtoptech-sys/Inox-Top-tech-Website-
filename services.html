@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Services — Inox Toptech</title>
+<link rel="stylesheet" href="global.css"/>
+<style>
+.page-hero::before{background:radial-gradient(ellipse 65% 60% at 70% 50%,rgba(201,162,39,.06) 0%,transparent 70%);}
+
+/* CATEGORY BLOCK */
+.svc-cat{margin-bottom:8rem;}
+.svc-cat-hdr{
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;
+  padding-bottom:2.5rem;border-bottom:1px solid var(--gold-line);margin-bottom:4rem;
+}
+.svc-cat-n{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--gold);font-weight:300;}
+.svc-cat-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;}
+.svc-cat-desc{font-size:.86rem;color:var(--chalk-2);max-width:340px;text-align:right;line-height:1.75;font-weight:300;}
+.svc-items{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.svc-item{
+  padding:2.8rem 2.2rem;
+  border:1px solid var(--gold-line);border-radius:var(--r);
+  position:relative;overflow:hidden;
+  transition:border-color .4s,background .4s;cursor:default;
+}
+.svc-item::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--teal));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);
+}
+.svc-item:hover{border-color:rgba(201,162,39,.28);background:var(--ink-3);}
+.svc-item:hover::after{transform:scaleX(1);}
+.svc-item-lbl{
+  font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.2rem;display:block;
+}
+.svc-item-name{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;line-height:1.1;margin-bottom:1rem;}
+.svc-item-desc{font-size:.83rem;color:var(--chalk-2);line-height:1.78;font-weight:300;}
+.svc-item-list{list-style:none;margin-top:1.4rem;display:flex;flex-direction:column;gap:.5rem;}
+.svc-item-list li{font-size:.78rem;color:var(--chalk-2);padding-left:1rem;position:relative;font-weight:300;}
+.svc-item-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:.7rem;}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:5rem;}
+.price-card{
+  padding:3rem 2.5rem;
+  border:1px solid var(--gold-line);border-radius:var(--r);
+  position:relative;overflow:hidden;transition:border-color .4s,transform .4s;
+}
+.price-card.feat{
+  border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(201,162,39,.07),rgba(201,162,39,.02));
+}
+.price-card:hover{border-color:rgba(201,162,39,.4);transform:translateY(-6px);}
+.feat-badge{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:var(--gold);color:var(--ink);
+  font-family:'Syne',sans-serif;font-size:.58rem;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.25rem .85rem;border-radius:50px;
+}
+.price-tier{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;display:block;}
+.price-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:.8rem;}
+.price-desc{font-size:.82rem;color:var(--chalk-2);line-height:1.65;font-weight:300;margin-bottom:2rem;}
+.price-feats{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:2.5rem;}
+.price-feats li{font-size:.82rem;color:var(--chalk-2);padding-left:1.2rem;position:relative;font-weight:300;}
+.price-feats li::before{content:'+';position:absolute;left:0;color:var(--gold);font-weight:700;font-size:.74rem;}
+
+/* CTA */
+.svc-cta{background:var(--ink-3);padding:8rem 5%;text-align:center;}
+.svc-cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5.5rem);font-weight:300;margin-bottom:1.5rem;}
+.svc-cta-title em{font-style:italic;color:var(--gold);}
+
+@media(max-width:960px){
+  .svc-items{grid-template-columns:1fr;}
+  .price-grid{grid-template-columns:1fr;}
+  .svc-cat-desc{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<div id="cx"></div><div id="cr"></div><div id="veil"></div>
+
+<nav class="gnav">
+  <a href="index.html" class="gnav-logo"><img src="logo.png" alt="Inox Toptech"/></a>
+  <ul class="gnav-links">
+    <li><a href="services.html">Services</a></li><li><a href="virtual.html">Virtual Assist</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="gnav-right"><a href="contact.html" class="gnav-cta">Start a Project</a></div>
+</nav>
+
+<section class="page-hero">
+  <div>
+    <span class="ph-super">What We Offer</span>
+    <h1 class="ph-h">Creative &amp;<br/><em>Digital</em><br/>Services</h1>
+  </div>
+  <p class="ph-aside">From bold visual identities to high-performance digital products — Inox Toptech delivers excellence across every discipline.</p>
+</section>
+<div class="full-rule"></div>
+
+<section class="section" style="background:var(--ink);">
+  <div class="wrap">
+
+    <!-- 01 DIGITAL DEVELOPMENT -->
+    <div class="svc-cat">
+      <div class="svc-cat-hdr" rv>
+        <div><div class="svc-cat-n">01.</div><div class="svc-cat-title">Digital Development</div></div>
+        <p class="svc-cat-desc">High-performance digital products built with modern technology and an obsession for user experience.</p>
+      </div>
+      <div class="svc-items">
+        <div class="svc-item" rv data-d="0"><span class="svc-item-lbl">Web</span><div class="svc-item-name">Website Development</div><p class="svc-item-desc">Custom, responsive websites engineered for speed, accessibility, and conversion. From landing pages to enterprise platforms.</p><ul class="svc-item-list"><li>Corporate Websites</li><li>E-Commerce Platforms</li><li>Landing Pages</li><li>Web Applications</li></ul></div>
+        <div class="svc-item" rv data-d="100"><span class="svc-item-lbl">Mobile</span><div class="svc-item-name">Mobile App Development</div><p class="svc-item-desc">iOS and Android applications built with modern frameworks. Clean code, intuitive interfaces, seamless experiences.</p><ul class="svc-item-list"><li>iOS Applications</li><li>Android Applications</li><li>Cross-Platform Apps</li><li>Progressive Web Apps</li></ul></div>
+        <div class="svc-item" rv data-d="200"><span class="svc-item-lbl">Design</span><div class="svc-item-name">UI / UX Design</div><p class="svc-item-desc">User-centred design systems — wireframes, prototypes, and polished interfaces that delight users and drive measurable results.</p><ul class="svc-item-list"><li>UX Research &amp; Strategy</li><li>Wireframing &amp; Prototyping</li><li>Design Systems</li><li>Usability Testing</li></ul></div>
+      </div>
+    </div>
+
+    <!-- 02 BRAND & IDENTITY -->
+    <div class="svc-cat">
+      <div class="svc-cat-hdr" rv>
+        <div><div class="svc-cat-n">02.</div><div class="svc-cat-title">Brand &amp; Identity</div></div>
+        <p class="svc-cat-desc">Brands that command attention, communicate authenticity, and build lasting recognition.</p>
+      </div>
+      <div class="svc-items">
+        <div class="svc-item" rv data-d="0"><span class="svc-item-lbl">Identity</span><div class="svc-item-name">Logo &amp; Brand Identity</div><p class="svc-item-desc">Memorable logos and complete brand systems — colour palettes, typography, usage guidelines, and all brand assets.</p><ul class="svc-item-list"><li>Primary Logo Design</li><li>Brand Guidelines</li><li>Colour &amp; Typography Systems</li><li>Brand Refresh</li></ul></div>
+        <div class="svc-item" rv data-d="100"><span class="svc-item-lbl">Print</span><div class="svc-item-name">Business Cards &amp; Stationery</div><p class="svc-item-desc">Professional print collateral that leaves lasting impressions. Every touchpoint of your brand, elevated.</p><ul class="svc-item-list"><li>Business Cards</li><li>Letterheads &amp; Envelopes</li><li>Branded Stationery</li><li>Invoice &amp; Proposal Templates</li></ul></div>
+        <div class="svc-item" rv data-d="200"><span class="svc-item-lbl">Strategy</span><div class="svc-item-name">Brand Strategy</div><p class="svc-item-desc">The thinking behind the craft. Positioning, messaging frameworks, brand voice, and competitive differentiation.</p><ul class="svc-item-list"><li>Brand Positioning</li><li>Messaging Architecture</li><li>Brand Voice &amp; Tone</li><li>Market Analysis</li></ul></div>
+      </div>
+    </div>
+
+    <!-- 03 PRINT & VISUAL -->
+    <div class="svc-cat">
+      <div class="svc-cat-hdr" rv>
+        <div><div class="svc-cat-n">03.</div><div class="svc-cat-title">Visual &amp; Print Design</div></div>
+        <p class="svc-cat-desc">Every visual asset your brand needs — digital and print, promotional and editorial.</p>
+      </div>
+      <div class="svc-items">
+        <div class="svc-item" rv data-d="0"><span class="svc-item-lbl">Marketing</span><div class="svc-item-name">Flyers &amp; Banners</div><p class="svc-item-desc">Eye-catching promotional materials for digital and physical environments. Designed to stop the scroll and drive action.</p><ul class="svc-item-list"><li>Event Flyers</li><li>Roll-Up Banners</li><li>Billboard Designs</li><li>Social Media Banners</li></ul></div>
+        <div class="svc-item" rv data-d="100"><span class="svc-item-lbl">Publishing</span><div class="svc-item-name">Book Covers &amp; Layouts</div><p class="svc-item-desc">Covers that demand attention on every shelf. Interior layouts, eBook formatting, and magazine editorial design.</p><ul class="svc-item-list"><li>Book Cover Design</li><li>Interior Layout</li><li>eBook Formatting</li><li>Magazine Layouts</li></ul></div>
+        <div class="svc-item" rv data-d="200"><span class="svc-item-lbl">Visual</span><div class="svc-item-name">All Visual Representations</div><p class="svc-item-desc">Infographics, presentations, pitch decks, social media graphics, packaging, merchandise, and every visual touchpoint your brand requires.</p><ul class="svc-item-list"><li>Infographics</li><li>Pitch Decks &amp; Presentations</li><li>Packaging Design</li><li>Social Media Graphics</li></ul></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div rv><div class="eyebrow">Investment</div><h2 class="display-md">Transparent<br/><em>Pricing Tiers</em></h2></div>
+    <div class="price-grid">
+      <div class="price-card" rv data-d="0">
+        <span class="price-tier">Starter</span><div class="price-name">Essential Brand</div>
+        <p class="price-desc">Perfect for startups and solo entrepreneurs ready to make their first serious impression.</p>
+        <ul class="price-feats"><li>Logo Design (3 concepts)</li><li>Business Card Design</li><li>Brand Colour Palette</li><li>2 Rounds of Revisions</li><li>Print-Ready Files</li></ul>
+        <a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center;">Get a Quote</a>
+      </div>
+      <div class="price-card feat" rv data-d="100">
+        <div class="feat-badge">Most Popular</div>
+        <span class="price-tier">Professional</span><div class="price-name">Full Identity</div>
+        <p class="price-desc">For established businesses ready for a complete, professional brand overhaul and digital presence.</p>
+        <ul class="price-feats"><li>Complete Brand Identity</li><li>Website (5–10 pages)</li><li>Business Cards + Stationery</li><li>Social Media Kit</li><li>Unlimited Revisions</li><li>6 Months Support</li></ul>
+        <a href="contact.html" class="btn btn-gold" style="width:100%;justify-content:center;">Get a Quote</a>
+      </div>
+      <div class="price-card" rv data-d="200">
+        <span class="price-tier">Enterprise</span><div class="price-name">Total Solution</div>
+        <p class="price-desc">End-to-end creative and digital partnership for ambitious brands with complex needs.</p>
+        <ul class="price-feats"><li>Full Brand Strategy</li><li>Custom Web Application</li><li>Mobile App (iOS + Android)</li><li>All Print Collateral</li><li>Dedicated VA Support</li><li>Ongoing Partnership</li></ul>
+        <a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center;">Let's Talk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc-cta">
+  <div class="eyebrow" style="justify-content:center;" rv>Ready to Begin?</div>
+  <h2 class="svc-cta-title" rv data-d="80">Not sure what you need?<br/><em>Let's talk.</em></h2>
+  <p style="color:var(--chalk-2);max-width:440px;margin:.8rem auto 2.5rem;line-height:1.78;font-size:.92rem;font-weight:300;" rv data-d="160">We'll listen to your goals and craft a custom proposal that fits exactly what your business needs.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" rv data-d="240">
+    <a href="contact.html" class="btn btn-gold">Start a Conversation <span class="btn-arr">&#8594;</span></a>
+    <a href="portfolio.html" class="btn btn-ghost">See Our Work</a>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="logo.png" alt="Inox Toptech" style="height:46px;"/><p>A world-class creative and digital agency. We brand, build, and support businesses that demand excellence.</p><div class="footer-socials"><a href="#" class="soc">X</a><a href="#" class="soc">in</a><a href="#" class="soc">IG</a><a href="#" class="soc">YT</a></div></div><div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Logo &amp; Branding</a></li><li><a href="services.html">Print Design</a></li><li><a href="services.html">Book Covers</a></li></ul></div><div class="footer-col"><h4>Virtual Assist</h4><ul><li><a href="virtual.html">Administrative VA</a></li><li><a href="virtual.html">Customer Service</a></li><li><a href="virtual.html">Social Media VA</a></li><li><a href="virtual.html">Research &amp; Data</a></li></ul></div><div class="footer-col"><h4>Get In Touch</h4><div class="fc-row"><span class="fc-key">Email</span><span>hello@inoxtoptech.com</span></div><div class="fc-row"><span class="fc-key">WhatsApp</span><span>+234 800 000 0000</span></div><div class="fc-row"><span class="fc-key">Location</span><span>Lagos, Nigeria</span></div><div style="margin-top:1.6rem;"><a href="contact.html" class="btn btn-gold" style="font-size:.68rem;padding:.65rem 1.5rem;">Get a Free Quote</a></div></div></div><div class="footer-bottom"><p class="footer-copy">© 2025 <strong>Inox Toptech</strong>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div></div></footer>
+
+<script src="global.js"></script>
+</body>
+</html>

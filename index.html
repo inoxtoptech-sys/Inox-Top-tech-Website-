@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Inox Toptech — Brand. Build. Elevate.</title>
+<meta name="description" content="World-class creative and digital agency. Brand identity, web & app development, print design, and elite virtual assistance."/>
+<link rel="stylesheet" href="global.css"/>
+<style>
+/* ═══════════════════════════════════════════
+   HOME — HERO
+═══════════════════════════════════════════ */
+.hero{
+  position:relative;height:100svh;min-height:700px;
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+#hc{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.hero-veil{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    to bottom,
+    rgba(6,6,14,.1) 0%,
+    rgba(6,6,14,.04) 35%,
+    rgba(6,6,14,.55) 72%,
+    rgba(6,6,14,1)   100%
+  );
+}
+.hero-body{
+  position:relative;z-index:2;
+  padding:0 5% 7.5rem;width:100%;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:flex-end;gap:3rem;
+}
+.hero-hl{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(5rem,11vw,11rem);
+  font-weight:300;line-height:.87;letter-spacing:-.025em;
+}
+.hero-hl em{font-style:italic;color:var(--gold);}
+.lm{overflow:hidden;display:block;}
+.li{
+  display:block;transform:translateY(110%);
+  animation:liftIn 1.05s var(--ease) forwards;
+}
+.li:nth-child(1){animation-delay:.18s;}
+.li:nth-child(2){animation-delay:.34s;}
+.li:nth-child(3){animation-delay:.5s;}
+@keyframes liftIn{to{transform:translateY(0);}}
+
+.hero-right{
+  display:flex;flex-direction:column;
+  align-items:flex-end;gap:2.4rem;padding-bottom:.4rem;
+}
+.hero-sub{
+  font-size:.92rem;font-weight:300;line-height:1.8;
+  color:var(--chalk-2);max-width:280px;text-align:right;
+  opacity:0;animation:fadeUp .9s .95s var(--ease) forwards;
+}
+.hero-btns{
+  display:flex;gap:.9rem;flex-wrap:wrap;justify-content:flex-end;
+  opacity:0;animation:fadeUp .9s 1.1s var(--ease) forwards;
+}
+.hero-scroll{
+  position:absolute;bottom:2.4rem;left:50%;
+  transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fadeUp .8s 1.5s var(--ease) forwards;
+}
+.hero-scroll span{
+  font-family:'Syne',sans-serif;font-size:.55rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--chalk-3);
+}
+.scroll-wire{
+  width:1px;height:54px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:wire 2.4s ease infinite;
+}
+@keyframes wire{0%,100%{transform:scaleY(1);opacity:.9;}50%{transform:scaleY(.45);opacity:.2;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+
+/* ═══════════════════════════════════════════
+   INTRO TWO-COL
+═══════════════════════════════════════════ */
+.intro-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:9rem;align-items:center;
+}
+.pillar-list{display:flex;flex-direction:column;gap:0;}
+.pillar-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 0;
+  border-bottom:1px solid var(--gold-line);
+  transition:padding-left .35s,background .35s;cursor:default;
+}
+.pillar-row:first-child{border-top:1px solid var(--gold-line);}
+.pillar-row:hover{padding-left:.8rem;}
+.pillar-name{
+  font-family:'Syne',sans-serif;font-size:.82rem;
+  font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+}
+.pillar-idx{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  color:var(--gold-lt);font-weight:300;
+}
+.intro-ghost{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(7rem,13vw,13rem);font-weight:300;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(201,162,39,.1);
+  line-height:1;letter-spacing:-.03em;text-align:right;
+  margin-bottom:2rem;
+}
+
+/* ═══════════════════════════════════════════
+   SERVICES PREVIEW
+═══════════════════════════════════════════ */
+.svc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5px;
+  background:rgba(201,162,39,.06);
+  border:1px solid rgba(201,162,39,.06);
+  border-radius:var(--r);overflow:hidden;
+  margin-top:5rem;
+}
+.svc-card{
+  background:var(--ink-2);padding:3.5rem 2.5rem;
+  position:relative;overflow:hidden;transition:background .5s;cursor:default;
+}
+.svc-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-glow),transparent);
+  opacity:0;transition:opacity .5s;
+}
+.svc-card:hover{background:var(--ink-3);}
+.svc-card:hover::after{opacity:1;}
+.svc-card.span2{grid-column:span 2;display:flex;gap:3rem;align-items:center;}
+.svc-card.dark{background:var(--ink);}
+.svc-card.dark:hover{background:var(--ink-3);}
+.svc-ghost-n{
+  position:absolute;right:1.5rem;top:.8rem;
+  font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:300;
+  color:transparent;-webkit-text-stroke:1px rgba(201,162,39,.07);
+  line-height:1;pointer-events:none;transition:-webkit-text-stroke-color .4s;
+}
+.svc-card:hover .svc-ghost-n{-webkit-text-stroke-color:rgba(201,162,39,.15);}
+.svc-bar{
+  width:28px;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin-bottom:1.8rem;transition:width .4s;
+}
+.svc-card:hover .svc-bar{width:56px;}
+.svc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;line-height:1.1;margin-bottom:1rem;
+}
+.svc-desc{font-size:.85rem;color:var(--chalk-2);line-height:1.78;font-weight:300;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem;}
+
+/* ═══════════════════════════════════════════
+   VA PREVIEW
+═══════════════════════════════════════════ */
+.va-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8rem;align-items:center;
+}
+.va-role-rows{display:flex;flex-direction:column;gap:0;margin-top:3rem;}
+.va-role{
+  display:grid;grid-template-columns:44px 1fr auto;
+  gap:1.4rem;align-items:center;
+  padding:1.8rem 1rem;border-radius:8px;
+  transition:background .3s,transform .3s;cursor:default;
+}
+.va-role:hover{background:var(--teal-glow);transform:translateX(8px);}
+.va-idx{
+  font-family:'Cormorant Garamond',serif;font-size:1rem;
+  font-style:italic;color:var(--teal);font-weight:300;
+}
+.va-role-name{
+  font-family:'Syne',sans-serif;font-size:.84rem;
+  font-weight:600;letter-spacing:.04em;
+}
+.va-role-sub{font-size:.78rem;color:var(--chalk-2);margin-top:.25rem;font-weight:300;}
+.va-arr{color:var(--teal);opacity:0;transition:opacity .3s,transform .3s;font-size:.75rem;}
+.va-role:hover .va-arr{opacity:1;transform:translateX(5px);}
+.va-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.va-m{
+  background:var(--ink-2);border:1px solid rgba(61,191,184,.1);
+  border-radius:var(--r);padding:2rem 1.5rem;text-align:center;
+  transition:border-color .4s,transform .4s;
+}
+.va-m:hover{border-color:rgba(61,191,184,.35);transform:translateY(-4px);}
+.va-m-n{
+  font-family:'Cormorant Garamond',serif;font-size:3.5rem;
+  font-weight:300;color:var(--teal);display:block;line-height:1;
+}
+.va-m-l{
+  font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--chalk-3);
+  margin-top:.6rem;display:block;
+}
+.va-tools-block{
+  background:var(--ink-2);border:1px solid rgba(61,191,184,.08);
+  border-radius:var(--r);padding:2rem;margin-top:1rem;
+}
+.va-tools-h{
+  font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--teal);
+  margin-bottom:1rem;
+}
+.va-tools{display:flex;flex-wrap:wrap;gap:.45rem;}
+.va-tool{
+  padding:.3rem .88rem;border-radius:50px;
+  background:var(--teal-glow);border:1px solid rgba(61,191,184,.18);
+  font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;
+  letter-spacing:.07em;color:var(--teal);text-transform:uppercase;
+  transition:background .3s,border-color .3s;
+}
+.va-tool:hover{background:rgba(61,191,184,.2);border-color:rgba(61,191,184,.4);}
+
+/* ═══════════════════════════════════════════
+   DIFFERENTIATORS
+═══════════════════════════════════════════ */
+.diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:5rem;}
+.diff-card{
+  padding:3rem 2rem;
+  border-top:1px solid rgba(201,162,39,.15);
+  transition:border-color .4s;cursor:default;
+}
+.diff-card:hover{border-color:var(--gold);}
+.diff-n{
+  font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;
+  color:transparent;-webkit-text-stroke:1px rgba(201,162,39,.15);
+  line-height:1;margin-bottom:-.3rem;
+}
+.diff-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.7rem;
+  font-weight:300;margin:1.2rem 0 .8rem;line-height:1.1;
+}
+.diff-desc{font-size:.83rem;color:var(--chalk-2);line-height:1.72;font-weight:300;}
+
+/* ═══════════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════════ */
+.proc-track{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--gold-line);border-radius:var(--r);
+  overflow:hidden;margin-top:5rem;
+}
+.proc-step{
+  padding:3rem 2.5rem;border-right:1px solid var(--gold-line);
+  position:relative;transition:background .4s;cursor:default;
+}
+.proc-step:last-child{border-right:none;}
+.proc-step:hover{background:var(--gold-glow);}
+.proc-n{
+  font-family:'Cormorant Garamond',serif;font-size:.9rem;
+  font-style:italic;color:var(--gold);margin-bottom:2rem;display:block;
+}
+.proc-title{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;
+  font-weight:300;margin-bottom:.8rem;line-height:1.1;
+}
+.proc-desc{font-size:.83rem;color:var(--chalk-2);line-height:1.72;font-weight:300;}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+.testi-rail{
+  display:flex;gap:1.4rem;overflow-x:auto;margin-top:4.5rem;
+  padding-bottom:2rem;scrollbar-width:none;cursor:grab;
+}
+.testi-rail::-webkit-scrollbar{display:none;}
+.testi-card{
+  flex-shrink:0;width:370px;padding:2.6rem;
+  background:var(--ink-2);border:1px solid var(--gold-line);
+  border-radius:var(--r);transition:border-color .4s;
+}
+.testi-card:hover{border-color:rgba(201,162,39,.28);}
+.testi-stars{display:flex;gap:.3rem;margin-bottom:1.6rem;}
+.star{
+  width:13px;height:13px;background:var(--gold);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.testi-q{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  font-style:italic;font-weight:300;line-height:1.7;
+  color:var(--chalk);margin-bottom:2rem;
+}
+.testi-author{display:flex;align-items:center;gap:1rem;}
+.testi-av{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--ink-3);border:1px solid rgba(201,162,39,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold);flex-shrink:0;
+}
+.testi-name{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.04em;}
+.testi-role{font-size:.72rem;color:var(--chalk-2);font-weight:300;margin-top:.2rem;}
+
+/* ═══════════════════════════════════════════
+   CTA BAND
+═══════════════════════════════════════════ */
+.cta-band{padding:0 5%;}
+.cta-band-inner{
+  max-width:1380px;margin:0 auto;
+  border-top:1px solid var(--gold-line);
+  border-bottom:1px solid var(--gold-line);
+  padding:9rem 0;
+  display:grid;grid-template-columns:1fr auto;
+  gap:4rem;align-items:center;
+}
+.cta-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,7vw,7.5rem);
+  font-weight:300;line-height:.88;letter-spacing:-.025em;
+}
+.cta-big em{font-style:italic;color:var(--gold);}
+.cta-acts{display:flex;flex-direction:column;gap:1rem;align-items:flex-end;}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:960px){
+  .hero-body{grid-template-columns:1fr;}
+  .hero-right{align-items:flex-start;}
+  .hero-sub{text-align:left;}
+  .hero-btns{justify-content:flex-start;}
+  .intro-grid{grid-template-columns:1fr;gap:4rem;}
+  .va-grid{grid-template-columns:1fr;gap:4rem;}
+  .diff-grid{grid-template-columns:1fr 1fr;}
+  .proc-track{grid-template-columns:1fr 1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+  .svc-card.span2{grid-column:span 1;flex-direction:column;}
+  .cta-band-inner{grid-template-columns:1fr;}
+  .cta-acts{align-items:flex-start;}
+}
+@media(max-width:600px){
+  .diff-grid{grid-template-columns:1fr;}
+  .proc-track{grid-template-columns:1fr;}
+  .proc-step{border-right:none;border-bottom:1px solid var(--gold-line);}
+}
+</style>
+</head>
+<body>
+
+<div id="cx"></div>
+<div id="cr"></div>
+<div id="veil"></div>
+
+<!-- NAV -->
+<nav class="gnav">
+  <a href="index.html" class="gnav-logo"><img src="logo.png" alt="Inox Toptech"/></a>
+  <ul class="gnav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="virtual.html">Virtual Assist</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="gnav-right">
+    <a href="contact.html" class="gnav-cta">Start a Project</a>
+    <div class="gnav-burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO — Full-canvas cinematic motion
+═══════════════════════════════════════════ -->
+<section class="hero">
+  <canvas id="hc"></canvas>
+  <div class="hero-veil"></div>
+
+  <div class="hero-body">
+    <div class="hero-hl">
+      <span class="lm"><span class="li">Brand.</span></span>
+      <span class="lm"><span class="li"><em>Build.</em></span></span>
+      <span class="lm"><span class="li">Elevate.</span></span>
+    </div>
+    <div class="hero-right">
+      <p class="hero-sub">A full-service creative and digital agency crafting identities, building digital products, and delivering elite virtual support — all under one roof.</p>
+      <div class="hero-btns">
+        <a href="services.html" class="btn btn-gold">Our Services <span class="btn-arr">&#8594;</span></a>
+        <a href="portfolio.html" class="btn btn-ghost">View Work</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-wire"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-belt" id="mb">
+    <div class="marquee-item"><div class="marquee-dot"></div>Brand Identity</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Logo Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Web Development</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Mobile Applications</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Virtual Assistance</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Business Cards</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Flyers &amp; Banners</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Book Covers</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>UI / UX Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Administrative Support</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Customer Service Rep</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Visual Representations</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Brand Identity</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Logo Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Web Development</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Mobile Applications</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Virtual Assistance</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Business Cards</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Flyers &amp; Banners</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Book Covers</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>UI / UX Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Administrative Support</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Customer Service Rep</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Visual Representations</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stat-strip">
+  <div class="stat-cell" rv data-d="0"><span class="stat-n" data-count="500" data-suf="+">0+</span><span class="stat-l">Projects Delivered</span></div>
+  <div class="stat-cell" rv data-d="80"><span class="stat-n" data-count="98" data-suf="%">0%</span><span class="stat-l">Client Satisfaction</span></div>
+  <div class="stat-cell" rv data-d="160"><span class="stat-n" data-count="150" data-suf="+">0+</span><span class="stat-l">Brands Created</span></div>
+  <div class="stat-cell" rv data-d="240"><span class="stat-n" data-count="5" data-suf="+">0+</span><span class="stat-l">Years of Excellence</span></div>
+</div>
+
+<!-- INTRO -->
+<section class="section" style="background:var(--ink);">
+  <div class="wrap intro-grid">
+    <div>
+      <div class="eyebrow" rv>Who We Are</div>
+      <h2 class="display-md" rv data-d="80">Where bold ideas<br/>become <em>iconic brands</em></h2>
+      <div class="gold-rule"></div>
+      <p class="body-lg" rv data-d="160">Inox Toptech is a full-service creative and digital agency. We build brands that command attention, digital products that perform, and provide virtual talent that drives real business growth.</p>
+      <div style="margin-top:2.5rem;" rv data-d="240">
+        <a href="about.html" class="btn btn-ghost">Our Story <span class="btn-arr">&#8594;</span></a>
+      </div>
+    </div>
+    <div rv="r">
+      <div class="intro-ghost">2020</div>
+      <div class="pillar-list">
+        <div class="pillar-row" data-h><span class="pillar-name">Creative Design</span><span class="pillar-idx">01</span></div>
+        <div class="pillar-row" data-h><span class="pillar-name">Digital Development</span><span class="pillar-idx">02</span></div>
+        <div class="pillar-row" data-h><span class="pillar-name">Virtual Assistance</span><span class="pillar-idx">03</span></div>
+        <div class="pillar-row" data-h><span class="pillar-name">Brand Strategy</span><span class="pillar-idx">04</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;" rv>
+      <div>
+        <div class="eyebrow">What We Do</div>
+        <h2 class="display-md">Creative &amp;<br/><em>Digital Services</em></h2>
+      </div>
+      <a href="services.html" class="btn btn-ghost">All Services <span class="btn-arr">&#8594;</span></a>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card span2 dark" rv>
+        <div>
+          <div class="svc-ghost-n">01</div>
+          <div class="svc-bar"></div>
+          <div class="svc-title">Website &amp; App Development</div>
+          <p class="svc-desc">Custom-built, responsive websites and mobile applications engineered for performance, scalability, and conversion. From e-commerce to enterprise platforms.</p>
+          <div class="svc-tags"><span class="chip">Web</span><span class="chip">iOS</span><span class="chip">Android</span><span class="chip">E-Commerce</span></div>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,8vw,8rem);font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(201,162,39,.08);line-height:1;flex-shrink:0;">01</div>
+      </div>
+      <div class="svc-card" rv data-d="60">
+        <div class="svc-ghost-n">02</div>
+        <div class="svc-bar"></div>
+        <div class="svc-title">Brand Identity &amp; Logo</div>
+        <p class="svc-desc">Memorable logos and complete brand systems — colour palettes, typography, guidelines, and assets.</p>
+        <div class="svc-tags"><span class="chip">Logo</span><span class="chip">Branding</span></div>
+      </div>
+      <div class="svc-card" rv data-d="60">
+        <div class="svc-ghost-n">03</div>
+        <div class="svc-bar"></div>
+        <div class="svc-title">Print &amp; Visual Design</div>
+        <p class="svc-desc">Business cards, flyers, banners, book covers, packaging, and every visual representation your brand needs.</p>
+        <div class="svc-tags"><span class="chip">Print</span><span class="chip">Marketing</span></div>
+      </div>
+      <div class="svc-card dark" rv data-d="100">
+        <div class="svc-ghost-n">04</div>
+        <div class="svc-bar"></div>
+        <div class="svc-title">UI / UX Design</div>
+        <p class="svc-desc">User-centred digital interfaces — wireframes, prototypes, and polished experiences that delight and convert.</p>
+        <div class="svc-tags"><span class="chip">UI</span><span class="chip">UX</span></div>
+      </div>
+      <div class="svc-card span2 dark" rv data-d="140">
+        <div>
+          <div class="svc-ghost-n">05</div>
+          <div class="svc-bar"></div>
+          <div class="svc-title">Virtual Assistance</div>
+          <p class="svc-desc">Qualified, vetted virtual assistants for administrative, managerial, customer service, social media, and data roles — ready to plug into your workflow from day one.</p>
+          <div class="svc-tags"><span class="chip-t chip">Admin</span><span class="chip-t chip">CSR</span><span class="chip-t chip">Management</span><span class="chip-t chip">Social Media</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VA PREVIEW -->
+<section class="section" style="background:var(--ink);position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-250px;right:-250px;width:700px;height:700px;background:radial-gradient(circle,rgba(61,191,184,.04) 0%,transparent 65%);pointer-events:none;"></div>
+  <div class="wrap va-grid">
+    <div>
+      <div class="eyebrow" rv style="color:var(--teal);">Virtual Assistance</div>
+      <h2 class="display-md" rv data-d="80">Qualified talent,<br/><em style="color:var(--teal);">on demand</em></h2>
+      <div class="teal-rule"></div>
+      <p class="body-lg" rv data-d="160">Vetted virtual assistants who integrate seamlessly into your operations — so you lead, and they execute.</p>
+      <div class="va-role-rows" rv data-d="220">
+        <div class="va-role" data-h><span class="va-idx">01</span><div><div class="va-role-name">Administrative Support</div><div class="va-role-sub">Calendars, email, travel, documentation</div></div><span class="va-arr">&#8594;</span></div>
+        <div class="va-role" data-h><span class="va-idx">02</span><div><div class="va-role-name">Managerial Assistance</div><div class="va-role-sub">Project coordination, KPIs, reporting</div></div><span class="va-arr">&#8594;</span></div>
+        <div class="va-role" data-h><span class="va-idx">03</span><div><div class="va-role-name">Customer Service Rep</div><div class="va-role-sub">Live chat, CRM, complaint resolution</div></div><span class="va-arr">&#8594;</span></div>
+        <div class="va-role" data-h><span class="va-idx">04</span><div><div class="va-role-name">Social Media Management</div><div class="va-role-sub">Content, scheduling, community growth</div></div><span class="va-arr">&#8594;</span></div>
+        <div class="va-role" data-h><span class="va-idx">05</span><div><div class="va-role-name">Research &amp; Data Entry</div><div class="va-role-sub">Market research, leads, databases</div></div><span class="va-arr">&#8594;</span></div>
+      </div>
+      <div style="margin-top:2.5rem;" rv data-d="320">
+        <a href="virtual.html" class="btn btn-teal">Hire a Virtual Assistant <span class="btn-arr">&#8594;</span></a>
+      </div>
+    </div>
+    <div rv="r">
+      <div class="va-metrics">
+        <div class="va-m"><span class="va-m-n">24/7</span><span class="va-m-l">Availability</span></div>
+        <div class="va-m"><span class="va-m-n">48H</span><span class="va-m-l">Onboarding</span></div>
+        <div class="va-m"><span class="va-m-n">100%</span><span class="va-m-l">Confidential</span></div>
+        <div class="va-m"><span class="va-m-n">NDA</span><span class="va-m-l">Protected</span></div>
+      </div>
+      <div class="va-tools-block">
+        <div class="va-tools-h">Tools Our VAs Master</div>
+        <div class="va-tools">
+          <span class="va-tool">Google Workspace</span><span class="va-tool">Slack</span>
+          <span class="va-tool">Notion</span><span class="va-tool">Asana</span>
+          <span class="va-tool">HubSpot</span><span class="va-tool">Salesforce</span>
+          <span class="va-tool">Trello</span><span class="va-tool">Zendesk</span>
+          <span class="va-tool">Shopify</span><span class="va-tool">Zoom</span>
+          <span class="va-tool">Canva</span><span class="va-tool">MS Office</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFF -->
+<section class="section" style="background:var(--ink-3);">
+  <div class="wrap">
+    <div rv><div class="eyebrow">Why Inox Toptech</div><h2 class="display-md">Built for<br/><em>real results</em></h2></div>
+    <div class="diff-grid">
+      <div class="diff-card" rv data-d="0"><div class="diff-n">01</div><div class="diff-title">End-to-End Solutions</div><p class="diff-desc">Design, development, content, and virtual support — all from a single creative partner. No fragmentation, no gaps.</p></div>
+      <div class="diff-card" rv data-d="80"><div class="diff-n">02</div><div class="diff-title">Rapid Turnaround</div><p class="diff-desc">We respect your clock. Tight deadlines sharpen our execution, never compromise our quality standard.</p></div>
+      <div class="diff-card" rv data-d="160"><div class="diff-n">03</div><div class="diff-title">Global Reach</div><p class="diff-desc">Clients across Nigeria, UK, USA, Canada, and Africa trust Inox Toptech with their most critical work.</p></div>
+      <div class="diff-card" rv data-d="240"><div class="diff-n">04</div><div class="diff-title">Unlimited Revisions</div><p class="diff-desc">We iterate until satisfaction is absolute. Your approval is the only metric that truly matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div rv><div class="eyebrow">How We Work</div><h2 class="display-md">The <em>Process</em></h2></div>
+    <div class="proc-track">
+      <div class="proc-step" rv data-d="0"><span class="proc-n">I.</span><div class="proc-title">Discovery</div><p class="proc-desc">We immerse ourselves in your brand, goals, audience, and competitive landscape to form a clear strategic foundation.</p></div>
+      <div class="proc-step" rv data-d="90"><span class="proc-n">II.</span><div class="proc-title">Concept</div><p class="proc-desc">Our creatives develop bold concepts for review. You provide feedback. We refine until it is precisely right.</p></div>
+      <div class="proc-step" rv data-d="180"><span class="proc-n">III.</span><div class="proc-title">Build</div><p class="proc-desc">From approved designs to production-grade deliverables — code, print assets, and applications built to the highest standard.</p></div>
+      <div class="proc-step" rv data-d="270"><span class="proc-n">IV.</span><div class="proc-title">Launch</div><p class="proc-desc">We deploy, deliver, and remain your partner. Ongoing support and strategy as your business scales.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--ink);overflow:hidden;">
+  <div class="wrap">
+    <div rv><div class="eyebrow">Client Voices</div><h2 class="display-md">What they<br/><em>say about us</em></h2></div>
+  </div>
+  <div class="testi-rail" id="tr" style="padding:0 5%;margin-top:4.5rem;">
+    <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-q">"Inox Toptech transformed our brand completely. The logo, website, and cards all feel like a premium global agency handled them — because one did."</p><div class="testi-author"><div class="testi-av">A</div><div><div class="testi-name">Amara Okafor</div><div class="testi-role">CEO, VivaLux Boutique</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-q">"Our VA from Inox is a game-changer. She manages my inbox, schedule, and social media. I've reclaimed 20+ hours per week effortlessly."</p><div class="testi-author"><div class="testi-av">J</div><div><div class="testi-name">James Whitfield</div><div class="testi-role">Founder, Whitfield Consulting</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-q">"The mobile app exceeded every expectation. On time, on budget, and our users absolutely love the experience. Truly world-class execution."</p><div class="testi-author"><div class="testi-av">N</div><div><div class="testi-name">Ngozi Adeleke</div><div class="testi-role">Product Lead, PaySwift</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-q">"From book covers to full visual identity — Inox Toptech is now my agency for everything. Fast, creative, and they always nail the brief."</p><div class="testi-author"><div class="testi-av">D</div><div><div class="testi-name">David Mensah</div><div class="testi-role">Author &amp; Publisher</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-q">"Their customer service VA was trained in our brand voice within 48 hours. Seamless, professional, and absolutely outstanding in every way."</p><div class="testi-author"><div class="testi-av">S</div><div><div class="testi-name">Sarah Bennett</div><div class="testi-role">Operations Manager, TechStart Ltd</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" style="background:var(--ink-2);">
+  <div class="cta-band-inner">
+    <div class="cta-big" rv>Let's build<br/>something<br/><em>extraordinary</em></div>
+    <div class="cta-acts" rv="r">
+      <a href="contact.html" class="btn btn-gold">Start a Project <span class="btn-arr">&#8594;</span></a>
+      <a href="virtual.html" class="btn btn-teal">Hire a VA <span class="btn-arr">&#8594;</span></a>
+      <a href="tel:+2348000000000" class="btn btn-ghost">Call Us Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Inox Toptech" style="height:46px;"/>
+        <p>A world-class creative and digital agency. We brand, build, and support businesses that demand excellence from every touchpoint.</p>
+        <div class="footer-socials">
+          <a href="#" class="soc">X</a><a href="#" class="soc">in</a>
+          <a href="#" class="soc">IG</a><a href="#" class="soc">YT</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Logo &amp; Branding</a></li><li><a href="services.html">Print Design</a></li><li><a href="services.html">Book Covers</a></li><li><a href="services.html">UI / UX Design</a></li></ul></div>
+      <div class="footer-col"><h4>Virtual Assist</h4><ul><li><a href="virtual.html">Administrative VA</a></li><li><a href="virtual.html">Executive Support</a></li><li><a href="virtual.html">Customer Service</a></li><li><a href="virtual.html">Social Media VA</a></li><li><a href="virtual.html">Research &amp; Data</a></li></ul></div>
+      <div class="footer-col"><h4>Get In Touch</h4>
+        <div class="fc-row"><span class="fc-key">Email</span><span>hello@inoxtoptech.com</span></div>
+        <div class="fc-row"><span class="fc-key">WhatsApp</span><span>+234 800 000 0000</span></div>
+        <div class="fc-row"><span class="fc-key">Location</span><span>Lagos, Nigeria — Remote-First</span></div>
+        <div style="margin-top:1.6rem;"><a href="contact.html" class="btn btn-gold" style="font-size:.68rem;padding:.65rem 1.5rem;">Get a Free Quote</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <strong>Inox Toptech</strong>. All rights reserved.</p>
+      <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     HERO CANVAS — Landor-style brand motion
+═══════════════════════════════════════════ -->
+<script>
+(function(){
+  const C=document.getElementById('hc');
+  const ctx=C.getContext('2d');
+  const G='rgba(201,162,39,',T='rgba(61,191,184,',W='rgba(240,237,230,';
+
+  function resize(){C.width=innerWidth;C.height=innerHeight;}
+  resize(); window.addEventListener('resize',resize);
+
+  /* ── FLOWING SINE LINES ─────────────────────────── */
+  class Line{
+    constructor(){this.reset();}
+    reset(){
+      this.y=Math.random()*C.height;
+      this.x=-300;
+      this.len=400+Math.random()*700;
+      this.spd=.35+Math.random()*.7;
+      this.op=.035+Math.random()*.07;
+      this.w=.4+Math.random()*1.2;
+      this.col=Math.random()<.6?G:Math.random()<.5?T:W;
+      this.wave=Math.random()*Math.PI*2;
+      this.amp=18+Math.random()*55;
+      this.freq=.003+Math.random()*.005;
+    }
+    update(){this.x+=this.spd;if(this.x>C.width+300)this.reset();}
+    draw(t){
+      ctx.beginPath();
+      ctx.strokeStyle=this.col+this.op+')';
+      ctx.lineWidth=this.w;
+      for(let i=0;i<=60;i++){
+        const px=this.x-this.len+(this.len/60)*i;
+        const py=this.y+Math.sin(px*this.freq+t*.45+this.wave)*this.amp;
+        i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+    }
+  }
+
+  /* ── MORPHING ORB ───────────────────────────────── */
+  class Orb{
+    constructor(x,y,r,col,spd){
+      this.x=x;this.y=y;this.r=r;this.col=col;this.spd=spd;
+      this.pts=Array.from({length:8},(_,i)=>{
+        const a=(i/8)*Math.PI*2;
+        return{a,r:r+(Math.random()-.5)*r*.35,drft:.15+Math.random()*.4,ph:Math.random()*Math.PI*2};
+      });
+      this.vx=(Math.random()-.5)*.18;
+      this.vy=(Math.random()-.5)*.18;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      if(this.x<-300||this.x>C.width+300)this.vx*=-1;
+      if(this.y<-300||this.y>C.height+300)this.vy*=-1;
+    }
+    draw(t){
+      ctx.beginPath();
+      this.pts.forEach((p,i)=>{
+        const r=p.r+Math.sin(t*p.drft+p.ph)*this.r*.22;
+        const x=this.x+Math.cos(p.a)*r,y=this.y+Math.sin(p.a)*r;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      });
+      ctx.closePath();
+      ctx.fillStyle=this.col;ctx.fill();
+    }
+  }
+
+  /* ── PARTICLES ──────────────────────────────────── */
+  class Particle{
+    constructor(){this.reset();}
+    reset(){
+      this.x=Math.random()*C.width;this.y=Math.random()*C.height;
+      this.r=.5+Math.random()*2;
+      this.vx=(Math.random()-.5)*.22;this.vy=(Math.random()-.5)*.22;
+      this.life=0;this.maxLife=160+Math.random()*200;
+      this.col=Math.random()<.6?G:T;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;this.life++;
+      if(this.life>this.maxLife||this.x<0||this.x>C.width||this.y<0||this.y>C.height)this.reset();
+    }
+    draw(){
+      const a=Math.sin((this.life/this.maxLife)*Math.PI)*.65;
+      ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle=this.col+a+')';ctx.fill();
+    }
+  }
+
+  /* ── GRID ───────────────────────────────────────── */
+  function drawGrid(){
+    ctx.strokeStyle='rgba(201,162,39,0.025)';ctx.lineWidth=.5;
+    for(let x=0;x<C.width;x+=88){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,C.height);ctx.stroke();}
+    for(let y=0;y<C.height;y+=88){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(C.width,y);ctx.stroke();}
+  }
+
+  /* ── BRAND CIRCLE GLYPH ─────────────────────────── */
+  function drawGlyph(t){
+    const cx=C.width*.72,cy=C.height*.42;
+    const R=Math.min(C.width,C.height)*.26;
+    const rot=t*.003;
+
+    // concentric rings
+    [1,.72,.5].forEach((s,i)=>{
+      ctx.beginPath();
+      ctx.arc(cx,cy,R*s,0,Math.PI*2);
+      ctx.strokeStyle=i===0?G+'0.1)':i===1?T+'0.07)':G+'0.05)';
+      ctx.lineWidth=.8;ctx.stroke();
+    });
+
+    // rotating arcs
+    for(let i=0;i<4;i++){
+      const ph=rot*(i%2===0?1:-1.3)+(i/4)*Math.PI*2;
+      ctx.beginPath();
+      ctx.arc(cx,cy,R*(.68+i*.06),ph,ph+Math.PI*(.5+i*.1));
+      ctx.strokeStyle=i%2===0?G+'0.22)':T+'0.18)';
+      ctx.lineWidth=1.2-i*.2;ctx.stroke();
+    }
+
+    // rotating diamond
+    const ds=R*.32,dr=-rot*1.4;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(dr);
+    ctx.beginPath();
+    ctx.moveTo(0,-ds);ctx.lineTo(ds,0);ctx.lineTo(0,ds);ctx.lineTo(-ds,0);
+    ctx.closePath();
+    ctx.strokeStyle=G+'0.22)';ctx.lineWidth=.9;ctx.stroke();
+    ctx.restore();
+
+    // nodes on ring
+    for(let i=0;i<16;i++){
+      const a=(i/16)*Math.PI*2+rot;
+      const nx=cx+Math.cos(a)*R,ny=cy+Math.sin(a)*R;
+      const nr=i%4===0?2.5:1.2;
+      ctx.beginPath();ctx.arc(nx,ny,nr,0,Math.PI*2);
+      ctx.fillStyle=i%4===0?G+'0.65)':T+'0.4)';ctx.fill();
+      if(i%4===0){
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(nx,ny);
+        ctx.strokeStyle=G+'0.05)';ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+
+    // pulsing dot
+    const pulse=.5+.5*Math.sin(t*.065);
+    const gr=ctx.createRadialGradient(cx,cy,0,cx,cy,4+pulse*5);
+    gr.addColorStop(0,G+(0.5+pulse*.4)+')');
+    gr.addColorStop(1,G+'0)');
+    ctx.beginPath();ctx.arc(cx,cy,4+pulse*5,0,Math.PI*2);
+    ctx.fillStyle=gr;ctx.fill();
+  }
+
+  /* ── FLOATING LABELS ────────────────────────────── */
+  const labels=['LOGO DESIGN','WEB DEV','MOBILE APP','BRANDING','UI / UX','PRINT DESIGN','VA SUPPORT','STRATEGY','VISUAL DESIGN'];
+  const ldata=labels.map(l=>({
+    txt:l,
+    x:Math.random()*C.width*.8+C.width*.05,
+    oy:Math.random()*C.height*.8+C.height*.1,
+    spd:.0025+Math.random()*.003,
+    ph:Math.random()*Math.PI*2,
+    amp:12+Math.random()*20,
+    op:.05+Math.random()*.06,
+  }));
+
+  /* ── INIT ───────────────────────────────────────── */
+  const orbs=[
+    new Orb(C.width*.14,C.height*.3,200,G+'0.035)','.007'),
+    new Orb(C.width*.82,C.height*.7,160,T+'0.035)','.01'),
+    new Orb(C.width*.5,C.height*.5,100,W+'0.015)','.005'),
+    new Orb(C.width*.65,C.height*.18,80,G+'0.025)','.012'),
+  ];
+  const lines=Array.from({length:20},()=>new Line());
+  const parts=Array.from({length:90},()=>new Particle());
+
+  let t=0;
+  function loop(){
+    ctx.clearRect(0,0,C.width,C.height);
+
+    // deep bg
+    const bg=ctx.createRadialGradient(C.width*.5,C.height*.4,0,C.width*.5,C.height*.45,C.width*.75);
+    bg.addColorStop(0,'rgba(18,18,34,1)');
+    bg.addColorStop(.5,'rgba(11,11,22,1)');
+    bg.addColorStop(1,'rgba(6,6,14,1)');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,C.width,C.height);
+
+    drawGrid();
+    orbs.forEach(o=>{o.update();o.draw(t);});
+    lines.forEach(l=>{l.update();l.draw(t);});
+    parts.forEach(p=>{p.update();p.draw();});
+    drawGlyph(t);
+
+    // labels
+    ctx.font='600 10px "Syne",sans-serif';
+    ldata.forEach(l=>{
+      const y=l.oy+Math.sin(t*l.spd+l.ph)*l.amp;
+      ctx.fillStyle=G+l.op+')';
+      ctx.fillText(l.txt,l.x,y);
+    });
+
+    t++;requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+
+<!-- DRAG TESTIMONIALS -->
+<script>
+(function(){
+  const r=document.getElementById('tr');if(!r)return;
+  let down=false,sx,sl;
+  r.addEventListener('mousedown',e=>{down=true;sx=e.pageX-r.offsetLeft;sl=r.scrollLeft;r.style.cursor='grabbing';});
+  r.addEventListener('mouseleave',()=>{down=false;r.style.cursor='grab';});
+  r.addEventListener('mouseup',()=>{down=false;r.style.cursor='grab';});
+  r.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();r.scrollLeft=sl-(e.pageX-r.offsetLeft-sx)*1.6;});
+})();
+</script>
+
+<script src="global.js"></script>
+</body>
+</html>

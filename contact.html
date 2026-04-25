@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contact — Inox Toptech</title>
+<link rel="stylesheet" href="global.css"/>
+<style>
+.page-hero{min-height:52vh;}
+.page-hero::before{background:radial-gradient(ellipse 55% 65% at 50% 60%,rgba(201,162,39,.055) 0%,transparent 68%);}
+
+/* CONTACT LAYOUT */
+.contact-section{background:var(--ink);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:9rem;align-items:start;}
+
+/* LEFT */
+.contact-left{position:sticky;top:130px;}
+.contact-channels{display:flex;flex-direction:column;gap:1rem;margin-bottom:3rem;}
+.ch{
+  display:flex;align-items:center;gap:1.4rem;
+  padding:1.8rem 2rem;border:1px solid var(--gold-line);
+  border-radius:var(--r);text-decoration:none;
+  transition:border-color .4s,background .4s,transform .4s;cursor:none;
+}
+.ch:hover{border-color:rgba(201,162,39,.34);background:var(--gold-glow);transform:translateX(6px);}
+.ch-icon{
+  width:46px;height:46px;flex-shrink:0;border-radius:10px;
+  background:var(--gold-glow);border:1px solid rgba(201,162,39,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:.58rem;font-weight:800;color:var(--gold);letter-spacing:.04em;
+}
+.ch-lbl{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.ch-val{font-size:.88rem;color:var(--chalk);font-weight:400;}
+.avail-block{background:var(--ink-2);border:1px solid rgba(61,191,184,.12);border-radius:var(--r);padding:2rem;}
+.av-h{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;}
+.av-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.82rem;color:var(--chalk-2);font-weight:300;}
+.av-row:last-child{border-bottom:none;}
+.av-live{display:flex;align-items:center;gap:.4rem;color:var(--teal);font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.av-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:blink 2.2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* RIGHT — FORM */
+.form-hd{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;margin-bottom:.5rem;}
+.form-sub{font-size:.84rem;color:var(--chalk-2);font-weight:300;margin-bottom:3rem;line-height:1.65;}
+.fg{margin-bottom:1.8rem;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+.fl{
+  display:block;font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.65rem;
+}
+.fi,.fs,.ft{
+  width:100%;background:var(--ink-2);
+  border:1px solid var(--gold-line);border-radius:var(--r);
+  padding:1.05rem 1.35rem;color:var(--chalk);
+  font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;outline:none;
+  transition:border-color .35s,background .35s,box-shadow .35s;
+  -webkit-appearance:none;
+}
+.fi:focus,.fs:focus,.ft:focus{
+  border-color:var(--gold);background:var(--ink-3);
+  box-shadow:0 0 0 4px rgba(201,162,39,.07);
+}
+.fi::placeholder,.ft::placeholder{color:var(--chalk-3);opacity:.55;}
+.fs{cursor:none;}
+.fs option{background:var(--ink-2);}
+.ft{min-height:150px;resize:vertical;}
+
+/* SERVICE CHECKBOXES */
+.svc-checks{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.ck{position:relative;}
+.ck input{position:absolute;opacity:0;width:0;height:0;}
+.ck-label{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.88rem 1.1rem;border:1px solid var(--gold-line);
+  border-radius:var(--r);
+  font-size:.78rem;font-weight:400;color:var(--chalk-2);
+  transition:all .3s;user-select:none;cursor:none;
+}
+.ck-label::before{
+  content:'';width:16px;height:16px;border-radius:4px;
+  border:1px solid rgba(201,162,39,.3);flex-shrink:0;
+  transition:all .3s;background:transparent;
+}
+.ck input:checked+.ck-label{border-color:rgba(201,162,39,.4);background:var(--gold-glow);color:var(--chalk);}
+.ck input:checked+.ck-label::before{background:var(--gold);border-color:var(--gold);}
+
+/* BUDGET */
+.bdg-disp{
+  font-family:'Cormorant Garamond',serif;font-size:2.8rem;
+  font-weight:300;color:var(--gold);text-align:center;margin-bottom:1rem;
+}
+.fi-range{
+  width:100%;-webkit-appearance:none;appearance:none;
+  height:2px;background:rgba(201,162,39,.18);border-radius:2px;outline:none;cursor:none;
+}
+.fi-range::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--gold);cursor:none;
+  box-shadow:0 0 12px rgba(201,162,39,.42);transition:transform .2s;
+}
+.fi-range::-webkit-slider-thumb:hover{transform:scale(1.35);}
+.range-lbs{display:flex;justify-content:space-between;margin-top:.6rem;font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.08em;color:var(--chalk-3);text-transform:uppercase;}
+
+/* SUBMIT */
+.f-submit{
+  width:100%;padding:1.3rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  color:var(--ink);font-family:'Syne',sans-serif;font-size:.78rem;
+  font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  cursor:none;margin-top:1rem;
+  box-shadow:0 6px 28px var(--gold-glow);
+  transition:transform .38s var(--ease),box-shadow .38s;
+  position:relative;overflow:hidden;
+}
+.f-submit::before{content:'';position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.12);transform:translateX(-101%);transition:transform .4s var(--ease);}
+.f-submit:hover::before{transform:translateX(0);}
+.f-submit:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(201,162,39,.5);}
+
+/* SUCCESS */
+.f-success{display:none;text-align:center;padding:4.5rem 2rem;border:1px solid rgba(201,162,39,.22);border-radius:var(--r);background:var(--gold-glow);}
+.f-success.show{display:block;}
+.f-success-ico{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:1rem;}
+.f-success-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;margin-bottom:.8rem;}
+.f-success-desc{color:var(--chalk-2);font-size:.86rem;font-weight:300;line-height:1.75;}
+
+/* FAQ */
+.faq-section{background:var(--ink-2);}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;}
+.faq-list{display:flex;flex-direction:column;gap:0;}
+.fq{border-bottom:1px solid var(--gold-line);}
+.fq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.85rem 0;cursor:none;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;
+  transition:color .3s;
+}
+.fq-q:hover{color:var(--gold);}
+.fq-tog{
+  width:24px;height:24px;border-radius:50%;
+  border:1px solid rgba(201,162,39,.3);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;color:var(--gold);transition:transform .4s;
+}
+.fq.open .fq-tog{transform:rotate(45deg);}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease);}
+.fq-a-inner{padding:0 0 1.8rem;font-size:.84rem;color:var(--chalk-2);line-height:1.78;font-weight:300;}
+
+@media(max-width:960px){
+  .contact-grid{grid-template-columns:1fr;gap:4rem;}
+  .contact-left{position:static;}
+  .faq-grid{grid-template-columns:1fr;gap:3rem;}
+  .fg-row{grid-template-columns:1fr;}
+  .svc-checks{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cx"></div><div id="cr"></div><div id="veil"></div>
+
+<nav class="gnav">
+  <a href="index.html" class="gnav-logo"><img src="logo.png" alt="Inox Toptech"/></a>
+  <ul class="gnav-links">
+    <li><a href="services.html">Services</a></li><li><a href="virtual.html">Virtual Assist</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="gnav-right"><a href="contact.html" class="gnav-cta">Start a Project</a></div>
+</nav>
+
+<section class="page-hero">
+  <div>
+    <span class="ph-super">Get In Touch</span>
+    <h1 class="ph-h">Let's start<br/>something<br/><em>great</em></h1>
+  </div>
+</section>
+<div class="full-rule"></div>
+
+<!-- CONTACT -->
+<section class="section contact-section">
+  <div class="wrap contact-grid">
+
+    <!-- LEFT -->
+    <div class="contact-left" rv>
+      <div class="eyebrow">Contact</div>
+      <h2 class="display-md" style="font-size:clamp(2rem,4vw,3.8rem);">We'd love to<br/><em>hear from you</em></h2>
+      <div class="gold-rule"></div>
+      <p class="body-sm" style="margin-bottom:3rem;">Tell us about your project, your goals, or just say hello. We respond to every inquiry within 24 hours.</p>
+
+      <div class="contact-channels">
+        <a href="mailto:hello@inoxtoptech.com" class="ch" data-h><div class="ch-icon">MAIL</div><div><div class="ch-lbl">Email</div><div class="ch-val">hello@inoxtoptech.com</div></div></a>
+        <a href="https://wa.me/2348000000000" class="ch" data-h><div class="ch-icon">WA</div><div><div class="ch-lbl">WhatsApp</div><div class="ch-val">+234 800 000 0000</div></div></a>
+        <a href="tel:+2348000000000" class="ch" data-h><div class="ch-icon">CALL</div><div><div class="ch-lbl">Phone</div><div class="ch-val">+234 800 000 0000</div></div></a>
+        <div class="ch" data-h><div class="ch-icon">LOC</div><div><div class="ch-lbl">Location</div><div class="ch-val">Lagos, Nigeria · Remote-First · Global</div></div></div>
+      </div>
+
+      <div class="avail-block">
+        <div class="av-h">Availability</div>
+        <div class="av-row"><span>Monday — Friday</span><span class="av-live"><div class="av-dot"></div>Available</span></div>
+        <div class="av-row"><span>Saturday</span><span class="av-live"><div class="av-dot"></div>Available</span></div>
+        <div class="av-row"><span>Sunday</span><span style="color:var(--chalk-3);font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">Emergency Only</span></div>
+        <div class="av-row"><span>Response Time</span><span class="av-live"><div class="av-dot"></div>Within 24 Hours</span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div rv="r">
+      <div class="form-hd">Send a Message</div>
+      <p class="form-sub">Fill in the form below and a member of our team will be in touch within 24 hours.</p>
+
+      <form id="cf">
+        <div class="fg fg-row">
+          <div><label class="fl" for="fn">First Name</label><input class="fi" type="text" id="fn" placeholder="John" required/></div>
+          <div><label class="fl" for="ln">Last Name</label><input class="fi" type="text" id="ln" placeholder="Doe" required/></div>
+        </div>
+        <div class="fg fg-row">
+          <div><label class="fl" for="em">Email Address</label><input class="fi" type="email" id="em" placeholder="john@company.com" required/></div>
+          <div><label class="fl" for="ph">Phone / WhatsApp</label><input class="fi" type="tel" id="ph" placeholder="+234 000 000 0000"/></div>
+        </div>
+        <div class="fg"><label class="fl" for="co">Company / Brand Name</label><input class="fi" type="text" id="co" placeholder="Your Company Ltd"/></div>
+        <div class="fg">
+          <label class="fl">Services of Interest</label>
+          <div class="svc-checks">
+            <div class="ck"><input type="checkbox" id="s1"/><label class="ck-label" for="s1">Web Development</label></div>
+            <div class="ck"><input type="checkbox" id="s2"/><label class="ck-label" for="s2">Mobile App</label></div>
+            <div class="ck"><input type="checkbox" id="s3"/><label class="ck-label" for="s3">Brand Identity</label></div>
+            <div class="ck"><input type="checkbox" id="s4"/><label class="ck-label" for="s4">Print Design</label></div>
+            <div class="ck"><input type="checkbox" id="s5"/><label class="ck-label" for="s5">Virtual Assistance</label></div>
+            <div class="ck"><input type="checkbox" id="s6"/><label class="ck-label" for="s6">Other / Multiple</label></div>
+          </div>
+        </div>
+        <div class="fg"><label class="fl" for="tl">Project Timeline</label>
+          <select class="fs" id="tl">
+            <option value="">Select a timeline</option>
+            <option>As soon as possible</option>
+            <option>Within 2 weeks</option>
+            <option>Within 1 month</option>
+            <option>1–3 months</option>
+            <option>3+ months (long-term)</option>
+            <option>Ongoing / Retainer</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Estimated Budget</label>
+          <div class="bdg-disp" id="bdDisp">$500</div>
+          <input class="fi-range" type="range" id="bdSlider" min="500" max="50000" step="500" value="500"/>
+          <div class="range-lbs"><span>$500</span><span>$25k</span><span>$50k+</span></div>
+        </div>
+        <div class="fg"><label class="fl" for="msg">Tell Us About Your Project</label><textarea class="ft" id="msg" placeholder="Describe your project, goals, and any specific requirements..." required></textarea></div>
+        <button type="submit" class="f-submit">Send Message &#8594;</button>
+      </form>
+
+      <div class="f-success" id="fSuccess">
+        <div class="f-success-ico">&#10003;</div>
+        <div class="f-success-title">Message Received</div>
+        <p class="f-success-desc">Thank you for reaching out. A member of our team will be in touch within 24 hours. We look forward to working with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="wrap faq-grid">
+    <div>
+      <div class="eyebrow" rv>Questions</div>
+      <h2 class="display-md" rv data-d="80">Frequently<br/><em>asked</em></h2>
+      <p class="body-sm" rv data-d="160" style="margin-top:1.4rem;">Can't find the answer you're looking for? Reach out directly — we're always happy to help.</p>
+      <div style="margin-top:2.5rem;" rv data-d="240">
+        <a href="mailto:hello@inoxtoptech.com" class="btn btn-ghost">Email Us Directly <span class="btn-arr">&#8594;</span></a>
+      </div>
+    </div>
+    <div class="faq-list" rv="r">
+      <div class="fq"><div class="fq-q" data-h>How long does a typical project take?<span class="fq-tog">+</span></div><div class="fq-a"><div class="fq-a-inner">It depends on the scope. A logo design typically takes 5–10 business days. A full website takes 3–6 weeks. A mobile app ranges from 8–16 weeks. We'll give you a precise timeline in our initial proposal.</div></div></div>
+      <div class="fq"><div class="fq-q" data-h>Do you work with international clients?<span class="fq-tog">+</span></div><div class="fq-a"><div class="fq-a-inner">Absolutely. We serve clients across Nigeria, UK, USA, Canada, and beyond. Our team operates remotely with excellent communication tools, and we accommodate different time zones without compromise.</div></div></div>
+      <div class="fq"><div class="fq-q" data-h>How does the Virtual Assistance service work?<span class="fq-tog">+</span></div><div class="fq-a"><div class="fq-a-inner">After an initial brief, we match you with the most suitable VA from our vetted pool. You meet them, approve the match, sign an NDA, and they're onboarded within 48 hours. We offer hourly, part-time, and full-time engagements.</div></div></div>
+      <div class="fq"><div class="fq-q" data-h>What does the design process look like?<span class="fq-tog">+</span></div><div class="fq-a"><div class="fq-a-inner">We follow a four-stage process: Discovery, Concept, Build, and Launch. At every stage you're involved, and your feedback shapes the direction. We don't finalise anything without your explicit approval.</div></div></div>
+      <div class="fq"><div class="fq-q" data-h>Do you offer ongoing support after launch?<span class="fq-tog">+</span></div><div class="fq-a"><div class="fq-a-inner">Yes. We offer retainer packages for ongoing maintenance, updates, and continuous design support. We believe in long-term partnerships, not one-off transactions.</div></div></div>
+      <div class="fq"><div class="fq-q" data-h>How many revisions do I get?<span class="fq-tog">+</span></div><div class="fq-a"><div class="fq-a-inner">Unlimited revisions until you're fully satisfied. We don't count revisions — we count results. Your approval is the only milestone that matters to us.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="logo.png" alt="Inox Toptech" style="height:46px;"/><p>A world-class creative and digital agency. We brand, build, and support businesses that demand excellence.</p><div class="footer-socials"><a href="#" class="soc">X</a><a href="#" class="soc">in</a><a href="#" class="soc">IG</a><a href="#" class="soc">YT</a></div></div><div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Logo &amp; Branding</a></li><li><a href="services.html">Print Design</a></li></ul></div><div class="footer-col"><h4>Virtual Assist</h4><ul><li><a href="virtual.html">Administrative VA</a></li><li><a href="virtual.html">Customer Service</a></li><li><a href="virtual.html">Social Media VA</a></li><li><a href="virtual.html">Research &amp; Data</a></li></ul></div><div class="footer-col"><h4>Get In Touch</h4><div class="fc-row"><span class="fc-key">Email</span><span>hello@inoxtoptech.com</span></div><div class="fc-row"><span class="fc-key">WhatsApp</span><span>+234 800 000 0000</span></div><div class="fc-row"><span class="fc-key">Location</span><span>Lagos, Nigeria</span></div><div style="margin-top:1.6rem;"><a href="#" class="btn btn-gold" style="font-size:.68rem;padding:.65rem 1.5rem;">Get a Free Quote</a></div></div></div><div class="footer-bottom"><p class="footer-copy">© 2025 <strong>Inox Toptech</strong>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div></div></footer>
+
+<script>
+// Budget slider
+const slider=document.getElementById('bdSlider'),disp=document.getElementById('bdDisp');
+if(slider&&disp){
+  slider.addEventListener('input',()=>{
+    const v=parseInt(slider.value);
+    disp.textContent=v>=50000?'$50,000+':'$'+v.toLocaleString();
+  });
+}
+
+// Form submit
+const form=document.getElementById('cf'),suc=document.getElementById('fSuccess');
+if(form&&suc){
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    form.style.cssText='opacity:0;transform:translateY(18px);transition:opacity .4s,transform .4s;';
+    setTimeout(()=>{
+      form.style.display='none';
+      suc.classList.add('show');
+      suc.style.cssText='opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s;';
+      setTimeout(()=>{suc.style.opacity='1';suc.style.transform='none';},50);
+    },420);
+  });
+}
+
+// FAQ accordion
+document.querySelectorAll('.fq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.closest('.fq'),ans=item.querySelector('.fq-a'),isOpen=item.classList.contains('open');
+    document.querySelectorAll('.fq').forEach(i=>{i.classList.remove('open');i.querySelector('.fq-a').style.maxHeight='0';});
+    if(!isOpen){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}
+  });
+});
+</script>
+
+<script src="global.js"></script>
+</body>
+</html>

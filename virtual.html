@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Virtual Assistance — Inox Toptech</title>
+<link rel="stylesheet" href="global.css"/>
+<style>
+.page-hero::before{background:radial-gradient(ellipse 60% 70% at 70% 50%,rgba(61,191,184,.06) 0%,transparent 65%);}
+.ph-super{color:var(--teal)!important;}
+.ph-h em{color:var(--teal)!important;}
+
+/* INTRO */
+.va-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:9rem;align-items:center;}
+.promise-list{display:flex;flex-direction:column;gap:1rem;}
+.promise-row{
+  display:flex;gap:1.5rem;align-items:flex-start;
+  padding:1.8rem 2rem;border:1px solid rgba(61,191,184,.1);
+  border-radius:var(--r);transition:border-color .4s,background .4s,transform .4s;cursor:default;
+}
+.promise-row:hover{border-color:rgba(61,191,184,.32);background:var(--teal-glow);transform:translateX(6px);}
+.promise-icon{
+  width:46px;height:46px;flex-shrink:0;border-radius:10px;
+  background:var(--teal-glow);border:1px solid rgba(61,191,184,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:.62rem;font-weight:800;color:var(--teal);
+}
+.promise-title{font-family:'Syne',sans-serif;font-size:.86rem;font-weight:700;margin-bottom:.35rem;letter-spacing:.02em;}
+.promise-desc{font-size:.82rem;color:var(--chalk-2);line-height:1.65;font-weight:300;}
+
+/* ROLES */
+.roles-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:5rem;}
+.role-card{
+  padding:3.5rem 3rem;
+  border:1px solid rgba(61,191,184,.1);border-radius:var(--r);
+  position:relative;overflow:hidden;background:var(--ink-2);
+  transition:border-color .4s,transform .4s;cursor:default;
+}
+.role-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);
+}
+.role-card:hover{border-color:rgba(61,191,184,.32);transform:translateY(-4px);}
+.role-card:hover::before{transform:scaleX(1);}
+.role-card.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.role-n{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:rgba(61,191,184,.1);line-height:1;margin-bottom:-.5rem;}
+.role-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin:1rem 0;line-height:1.1;}
+.role-desc{font-size:.85rem;color:var(--chalk-2);line-height:1.78;font-weight:300;}
+.role-tasks{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-top:1.4rem;}
+.role-tasks li{font-size:.8rem;color:var(--chalk-2);padding-left:1.2rem;position:relative;font-weight:300;}
+.role-tasks li::before{content:'+';position:absolute;left:0;color:var(--teal);font-weight:700;font-size:.74rem;}
+
+/* METRICS */
+.met-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;background:rgba(61,191,184,.07);border:1px solid rgba(61,191,184,.07);border-radius:var(--r);overflow:hidden;margin-top:5rem;}
+.met-block{padding:3.5rem 2rem;background:var(--ink-3);text-align:center;transition:background .4s;}
+.met-block:hover{background:var(--teal-glow);}
+.met-n{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;color:var(--teal);display:block;line-height:1;}
+.met-l{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--chalk-3);margin-top:.8rem;display:block;}
+.met-s{font-size:.76rem;color:var(--chalk-3);font-weight:300;margin-top:.4rem;display:block;}
+
+/* HOW IT WORKS */
+.hiw-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(61,191,184,.08);border-radius:var(--r);overflow:hidden;margin-top:5rem;}
+.hiw-step{padding:3rem 2.5rem;border-right:1px solid rgba(61,191,184,.08);transition:background .4s;cursor:default;}
+.hiw-step:last-child{border-right:none;}
+.hiw-step:hover{background:var(--teal-glow);}
+.hiw-n{font-family:'Cormorant Garamond',serif;font-size:.9rem;font-style:italic;color:var(--teal);margin-bottom:2rem;display:block;}
+.hiw-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;margin-bottom:.8rem;}
+.hiw-desc{font-size:.82rem;color:var(--chalk-2);line-height:1.72;font-weight:300;}
+
+/* TOOLS */
+.tools-wrap{text-align:center;padding:6rem 5%;background:var(--ink-2);}
+.tools-inner{max-width:1380px;margin:0 auto;}
+.tools-cloud{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:3rem;}
+.t-tag{
+  padding:.55rem 1.6rem;border:1px solid rgba(61,191,184,.18);border-radius:50px;
+  font-family:'Syne',sans-serif;font-size:.62rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--teal);
+  background:var(--teal-glow);transition:all .35s;
+}
+.t-tag:hover{background:rgba(61,191,184,.2);border-color:rgba(61,191,184,.42);transform:translateY(-2px);}
+
+/* CTA */
+.va-cta{background:var(--ink-3);padding:8rem 5%;text-align:center;}
+.va-cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,5.5rem);font-weight:300;margin-bottom:1.5rem;}
+.va-cta-title em{font-style:italic;color:var(--teal);}
+
+@media(max-width:960px){
+  .va-intro-grid{grid-template-columns:1fr;gap:4rem;}
+  .roles-grid{grid-template-columns:1fr;}
+  .role-card.wide{grid-column:span 1;grid-template-columns:1fr;}
+  .met-grid{grid-template-columns:1fr 1fr;}
+  .hiw-grid{grid-template-columns:1fr 1fr;}
+  .hiw-step{border-bottom:1px solid rgba(61,191,184,.08);}
+}
+@media(max-width:600px){
+  .hiw-grid{grid-template-columns:1fr;}
+  .hiw-step{border-right:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="cx"></div><div id="cr"></div><div id="veil"></div>
+
+<nav class="gnav">
+  <a href="index.html" class="gnav-logo"><img src="logo.png" alt="Inox Toptech"/></a>
+  <ul class="gnav-links">
+    <li><a href="services.html">Services</a></li><li><a href="virtual.html">Virtual Assist</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="gnav-right"><a href="contact.html" class="gnav-cta">Hire a VA</a></div>
+</nav>
+
+<section class="page-hero">
+  <div>
+    <span class="ph-super">Virtual Assistance</span>
+    <h1 class="ph-h">Qualified<br/>talent,<br/><em>on demand</em></h1>
+  </div>
+  <p class="ph-aside">Vetted, professional virtual assistants who integrate seamlessly into your operations — so you lead, and they execute.</p>
+</section>
+<div class="full-rule"></div>
+
+<!-- INTRO -->
+<section class="section" style="background:var(--ink);">
+  <div class="wrap va-intro-grid">
+    <div>
+      <div class="eyebrow" rv style="color:var(--teal);">Our Commitment</div>
+      <h2 class="display-md" rv data-d="80">More than an assistant.<br/><em style="color:var(--teal);">A true partner.</em></h2>
+      <div class="teal-rule"></div>
+      <p class="body-lg" rv data-d="160">Every virtual assistant at Inox Toptech is individually vetted, trained, and matched to your specific workflow. We don't send you a generic hire — we send you the right person for exactly what your business needs.</p>
+    </div>
+    <div class="promise-list" rv="r">
+      <div class="promise-row" data-h><div class="promise-icon">NDA</div><div><div class="promise-title">Full Confidentiality</div><div class="promise-desc">Every engagement is covered by a non-disclosure agreement. Your data, strategies, and IP are always protected.</div></div></div>
+      <div class="promise-row" data-h><div class="promise-icon">48H</div><div><div class="promise-title">Rapid Onboarding</div><div class="promise-desc">Your VA is briefed, trained on your tools and brand voice, and operational within 48 hours of engagement.</div></div></div>
+      <div class="promise-row" data-h><div class="promise-icon">24/7</div><div><div class="promise-title">Always Available</div><div class="promise-desc">Need coverage across time zones? We have VAs operating globally, ready to support you around the clock.</div></div></div>
+      <div class="promise-row" data-h><div class="promise-icon">SUB</div><div><div class="promise-title">Instant Replacement</div><div class="promise-desc">If your VA is unavailable, a qualified substitute steps in immediately — zero disruption to your workflow.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="section" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div rv><div class="eyebrow" style="color:var(--teal);">VA Specialisations</div><h2 class="display-md">Every role.<br/><em style="color:var(--teal);">Every need.</em></h2></div>
+    <div class="roles-grid">
+      <div class="role-card" rv data-d="0"><div class="role-n">01</div><div class="role-title">Administrative Support</div><p class="role-desc">The operational backbone of your business. Our admin VAs keep everything running with precision and discretion.</p><ul class="role-tasks"><li>Calendar &amp; Schedule Management</li><li>Email Inbox Management</li><li>Document Preparation &amp; Filing</li><li>Travel Booking &amp; Itineraries</li><li>Meeting Coordination &amp; Minutes</li><li>Data Entry &amp; Database Management</li></ul><div style="margin-top:1.4rem;"><span class="chip-t chip">Most Requested</span></div></div>
+      <div class="role-card" rv data-d="100"><div class="role-n">02</div><div class="role-title">Managerial Assistance</div><p class="role-desc">Strategic support for leaders. Our managerial VAs keep projects on track and teams aligned.</p><ul class="role-tasks"><li>Project Coordination &amp; Tracking</li><li>Team Communication Management</li><li>KPI Reporting &amp; Dashboards</li><li>Vendor &amp; Client Liaison</li><li>SOPs Development</li><li>Executive Calendar Support</li></ul></div>
+      <div class="role-card" rv data-d="0"><div class="role-n">03</div><div class="role-title">Customer Service Rep</div><p class="role-desc">Your brand's frontline. Our CSR VAs deliver professional, empathetic customer experiences at every touchpoint.</p><ul class="role-tasks"><li>Live Chat &amp; Email Support</li><li>Complaint Resolution</li><li>CRM Management</li><li>Order Processing &amp; Tracking</li><li>Customer Retention Outreach</li><li>FAQ &amp; Knowledge Base Management</li></ul></div>
+      <div class="role-card" rv data-d="100"><div class="role-n">04</div><div class="role-title">Social Media Management</div><p class="role-desc">Consistent, on-brand social presence managed by VAs trained in digital strategy and content creation.</p><ul class="role-tasks"><li>Content Planning &amp; Scheduling</li><li>Community Engagement</li><li>Analytics &amp; Reporting</li><li>Hashtag &amp; Trend Research</li><li>Influencer Outreach Coordination</li><li>Caption Writing</li></ul></div>
+      <div class="role-card wide" rv><div><div class="role-n">05</div><div class="role-title">Research &amp; Data Entry</div><p class="role-desc">Turn information into intelligence. Our research VAs gather, organise, and deliver the data your decisions depend on.</p><div style="margin-top:1.4rem;"><span class="chip-t chip">High Demand</span></div></div><ul class="role-tasks"><li>Market &amp; Competitor Research</li><li>Lead Generation &amp; List Building</li><li>Data Cleaning &amp; Formatting</li><li>Industry Trend Analysis</li><li>Product &amp; Supplier Research</li><li>Survey Data Compilation</li><li>Database Maintenance</li><li>Content Research for Blogs &amp; Reports</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="section" style="background:var(--ink-3);">
+  <div class="wrap">
+    <div rv><div class="eyebrow" style="color:var(--teal);">By The Numbers</div><h2 class="display-md">Results that<br/><em style="color:var(--teal);">speak clearly</em></h2></div>
+    <div class="met-grid">
+      <div class="met-block" rv data-d="0"><span class="met-n">24/7</span><span class="met-l">Availability</span><span class="met-s">Round-the-clock coverage</span></div>
+      <div class="met-block" rv data-d="80"><span class="met-n" data-count="48" data-suf="H">0H</span><span class="met-l">Onboarding</span><span class="met-s">Contract to operational</span></div>
+      <div class="met-block" rv data-d="160"><span class="met-n" data-count="200" data-suf="+">0+</span><span class="met-l">VAs Deployed</span><span class="met-s">Globally across industries</span></div>
+      <div class="met-block" rv data-d="240"><span class="met-n" data-count="98" data-suf="%">0%</span><span class="met-l">Retention Rate</span><span class="met-s">Clients who renew</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--ink);">
+  <div class="wrap">
+    <div rv><div class="eyebrow" style="color:var(--teal);">The Process</div><h2 class="display-md">From brief to<br/><em style="color:var(--teal);">operational</em></h2></div>
+    <div class="hiw-grid">
+      <div class="hiw-step" rv data-d="0"><span class="hiw-n">I.</span><div class="hiw-title">Brief &amp; Match</div><p class="hiw-desc">Tell us your needs, tools, timezone, and workload. We identify the perfect VA match from our vetted pool.</p></div>
+      <div class="hiw-step" rv data-d="80"><span class="hiw-n">II.</span><div class="hiw-title">Introduction</div><p class="hiw-desc">Meet your VA. Review their profile, skills, and experience. We facilitate a structured introduction call.</p></div>
+      <div class="hiw-step" rv data-d="160"><span class="hiw-n">III.</span><div class="hiw-title">Onboarding</div><p class="hiw-desc">Your VA is trained on your systems, tone of voice, and SOPs. NDA signed. Ready within 48 hours.</p></div>
+      <div class="hiw-step" rv data-d="240"><span class="hiw-n">IV.</span><div class="hiw-title">Partnership</div><p class="hiw-desc">Weekly reports, ongoing performance reviews, and a dedicated account manager ensuring everything stays excellent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<div class="tools-wrap">
+  <div class="tools-inner">
+    <div class="eyebrow" style="justify-content:center;color:var(--teal);" rv>Tool Fluency</div>
+    <h2 class="display-md" style="text-align:center;" rv data-d="80">Tools our VAs<br/><em style="color:var(--teal);">master</em></h2>
+    <div class="tools-cloud" rv data-d="160">
+      <span class="t-tag">Google Workspace</span><span class="t-tag">Microsoft Office 365</span>
+      <span class="t-tag">Slack</span><span class="t-tag">Notion</span>
+      <span class="t-tag">Asana</span><span class="t-tag">Trello</span>
+      <span class="t-tag">Monday.com</span><span class="t-tag">HubSpot</span>
+      <span class="t-tag">Salesforce</span><span class="t-tag">Zendesk</span>
+      <span class="t-tag">Freshdesk</span><span class="t-tag">Shopify</span>
+      <span class="t-tag">Zoom</span><span class="t-tag">Calendly</span>
+      <span class="t-tag">Canva</span><span class="t-tag">Buffer</span>
+      <span class="t-tag">Hootsuite</span><span class="t-tag">Mailchimp</span>
+      <span class="t-tag">QuickBooks</span><span class="t-tag">ClickUp</span>
+    </div>
+  </div>
+</div>
+
+<section class="va-cta">
+  <div class="eyebrow" style="justify-content:center;color:var(--teal);" rv>Get Started</div>
+  <h2 class="va-cta-title" rv data-d="80">Ready to get time<br/><em>back?</em></h2>
+  <p style="color:var(--chalk-2);max-width:420px;margin:.8rem auto 2.5rem;line-height:1.78;font-size:.92rem;font-weight:300;" rv data-d="160">Tell us what you need. We'll match you with the right VA within 24 hours.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" rv data-d="240">
+    <a href="contact.html" class="btn btn-teal">Hire a Virtual Assistant <span class="btn-arr">&#8594;</span></a>
+    <a href="services.html" class="btn btn-ghost">See All Services</a>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="logo.png" alt="Inox Toptech" style="height:46px;"/><p>A world-class creative and digital agency. We brand, build, and support businesses that demand excellence.</p><div class="footer-socials"><a href="#" class="soc">X</a><a href="#" class="soc">in</a><a href="#" class="soc">IG</a><a href="#" class="soc">YT</a></div></div><div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Logo &amp; Branding</a></li><li><a href="services.html">Print Design</a></li></ul></div><div class="footer-col"><h4>Virtual Assist</h4><ul><li><a href="virtual.html">Administrative VA</a></li><li><a href="virtual.html">Customer Service</a></li><li><a href="virtual.html">Social Media VA</a></li><li><a href="virtual.html">Research &amp; Data</a></li></ul></div><div class="footer-col"><h4>Get In Touch</h4><div class="fc-row"><span class="fc-key">Email</span><span>hello@inoxtoptech.com</span></div><div class="fc-row"><span class="fc-key">WhatsApp</span><span>+234 800 000 0000</span></div><div class="fc-row"><span class="fc-key">Location</span><span>Lagos, Nigeria</span></div><div style="margin-top:1.6rem;"><a href="contact.html" class="btn btn-teal" style="font-size:.68rem;padding:.65rem 1.5rem;">Hire a VA</a></div></div></div><div class="footer-bottom"><p class="footer-copy">© 2025 <strong>Inox Toptech</strong>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div></div></footer>
+
+<script src="global.js"></script>
+</body>
+</html>

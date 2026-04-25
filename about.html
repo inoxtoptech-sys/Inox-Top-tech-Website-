@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About — Inox Toptech</title>
+<link rel="stylesheet" href="global.css"/>
+<style>
+.page-hero::before{background:radial-gradient(ellipse 65% 60% at 60% 50%,rgba(201,162,39,.055) 0%,transparent 70%);}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:9rem;align-items:center;}
+.story-visual{
+  width:100%;aspect-ratio:3/4;
+  background:var(--ink-2);border:1px solid var(--gold-line);
+  border-radius:18px;overflow:hidden;position:relative;
+}
+.story-cv{width:100%;height:100%;display:block;}
+.story-badge{
+  position:absolute;bottom:2.5rem;left:-2.2rem;
+  background:var(--gold);color:var(--ink);
+  padding:1.5rem 2rem;border-radius:12px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.sb-n{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;line-height:1;display:block;}
+.sb-l{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem;display:block;}
+.story-body-txt{
+  font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;
+  font-style:italic;color:var(--chalk-2);line-height:1.85;margin-bottom:1.8rem;
+}
+.story-norm{font-size:.9rem;font-weight:300;color:var(--chalk-2);line-height:1.82;margin-bottom:1.4rem;}
+
+/* VALUES */
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(201,162,39,.055);border:1px solid rgba(201,162,39,.055);border-radius:var(--r);overflow:hidden;margin-top:5rem;}
+.val-card{
+  background:var(--ink-2);padding:3.5rem 2.5rem;
+  position:relative;overflow:hidden;transition:background .5s;cursor:default;
+}
+.val-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold-glow),transparent);opacity:0;transition:opacity .5s;}
+.val-card:hover{background:var(--ink-3);}
+.val-card:hover::after{opacity:1;}
+.val-n{
+  font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;
+  color:transparent;-webkit-text-stroke:1px rgba(201,162,39,.12);line-height:1;margin-bottom:-.6rem;
+}
+.val-title{font-family:'Cormorant Garamond',serif;font-size:1.85rem;font-weight:300;margin:1.5rem 0 .9rem;line-height:1.1;}
+.val-desc{font-size:.84rem;color:var(--chalk-2);line-height:1.78;font-weight:300;}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:5rem;}
+.team-card{
+  border:1px solid var(--gold-line);border-radius:var(--r);overflow:hidden;
+  transition:border-color .4s,transform .4s;cursor:default;
+}
+.team-card:hover{border-color:rgba(201,162,39,.32);transform:translateY(-5px);}
+.team-av{width:100%;aspect-ratio:3/4;background:var(--ink-2);position:relative;overflow:hidden;}
+.team-cv{width:100%;height:100%;display:block;}
+.team-info{padding:1.8rem 1.5rem;background:var(--ink-3);}
+.team-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:300;margin-bottom:.3rem;}
+.team-role{font-family:'Syne',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);}
+.team-bio{font-size:.78rem;color:var(--chalk-2);line-height:1.65;font-weight:300;margin-top:.8rem;}
+
+/* TIMELINE */
+.tl-wrap{
+  border-left:1px solid rgba(201,162,39,.18);
+  padding-left:3.5rem;margin-top:5rem;
+  display:flex;flex-direction:column;gap:0;
+}
+.tl-item{position:relative;padding-bottom:3.5rem;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{
+  position:absolute;left:-3.88rem;top:.38rem;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--ink-2);border:2px solid var(--gold);
+  transition:background .3s;
+}
+.tl-item:hover .tl-dot{background:var(--gold);}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--gold);margin-bottom:.6rem;display:block;}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;margin-bottom:.6rem;}
+.tl-desc{font-size:.85rem;color:var(--chalk-2);line-height:1.78;font-weight:300;max-width:580px;}
+
+/* WHY STRIP */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:5rem;}
+.why-item{
+  padding:2.8rem 0;border-top:1px solid rgba(201,162,39,.15);
+  transition:border-color .4s;cursor:default;
+}
+.why-item:hover{border-color:var(--gold);}
+.why-glyph{
+  font-family:'Cormorant Garamond',serif;font-size:2.8rem;
+  font-weight:300;color:var(--gold);margin-bottom:1rem;line-height:1;
+}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;margin-bottom:.6rem;}
+.why-desc{font-size:.82rem;color:var(--chalk-2);line-height:1.72;font-weight:300;}
+
+/* CTA */
+.about-cta{background:var(--ink);padding:8rem 5%;text-align:center;}
+.about-cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5.5vw,5.5rem);font-weight:300;margin-bottom:1.5rem;}
+.about-cta-title em{font-style:italic;color:var(--gold);}
+
+@media(max-width:960px){
+  .story-grid{grid-template-columns:1fr;gap:4rem;}
+  .story-badge{left:1rem;}
+  .val-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:560px){
+  .team-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cx"></div><div id="cr"></div><div id="veil"></div>
+
+<nav class="gnav">
+  <a href="index.html" class="gnav-logo"><img src="logo.png" alt="Inox Toptech"/></a>
+  <ul class="gnav-links">
+    <li><a href="services.html">Services</a></li><li><a href="virtual.html">Virtual Assist</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="gnav-right"><a href="contact.html" class="gnav-cta">Start a Project</a></div>
+</nav>
+
+<section class="page-hero">
+  <div>
+    <span class="ph-super">Our Story</span>
+    <h1 class="ph-h">Built to<br/><em>elevate</em><br/>brands</h1>
+  </div>
+  <p class="ph-aside">A team of creatives, engineers, and strategists united by a single purpose — making every brand we touch undeniable.</p>
+</section>
+<div class="full-rule"></div>
+
+<!-- STORY -->
+<section class="section" style="background:var(--ink);">
+  <div class="wrap story-grid">
+    <div rv>
+      <div class="eyebrow">The Origin</div>
+      <h2 class="display-md">We started<br/>with a <em>belief</em></h2>
+      <div class="gold-rule"></div>
+      <p class="story-body-txt">"Every business, regardless of size or location, deserves world-class creative and digital expertise."</p>
+      <p class="story-norm">Inox Toptech was founded in 2020 in Lagos, Nigeria, with a clear mission: close the gap between global-quality creative work and businesses ready to compete on the world stage.</p>
+      <p class="story-norm">What began as a small design studio has grown into a full-service agency offering web development, mobile applications, complete brand identity systems, print and visual design, and an elite virtual assistance division — all under one roof, all held to the highest global standard.</p>
+      <p class="story-norm">Today, we serve clients across Nigeria, the UK, USA, Canada, and beyond — building brands that matter and digital products that perform.</p>
+      <div style="margin-top:2.5rem;"><a href="contact.html" class="btn btn-gold">Work With Us <span class="btn-arr">&#8594;</span></a></div>
+    </div>
+    <div rv="r" style="position:relative;">
+      <div class="story-visual"><canvas class="story-cv" id="stCv"></canvas></div>
+      <div class="story-badge"><span class="sb-n">5+</span><span class="sb-l">Years of Excellence</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div rv><div class="eyebrow">What Drives Us</div><h2 class="display-md">Our Core<br/><em>Values</em></h2></div>
+    <div class="val-grid">
+      <div class="val-card" rv data-d="0"><div class="val-n">01</div><div class="val-title">Excellence Without Compromise</div><p class="val-desc">We hold every pixel, every line of code, and every deliverable to the highest global standard. Good enough is never good enough here.</p></div>
+      <div class="val-card" rv data-d="90"><div class="val-n">02</div><div class="val-title">Client Partnership</div><p class="val-desc">We don't take briefs — we build relationships. Your success is our metric, and we're invested in it long after the project ends.</p></div>
+      <div class="val-card" rv data-d="180"><div class="val-n">03</div><div class="val-title">Bold Creative Thinking</div><p class="val-desc">Timid work is forgettable work. We pursue bold, unexpected creative directions that make brands impossible to ignore.</p></div>
+      <div class="val-card" rv data-d="0"><div class="val-n">04</div><div class="val-title">Radical Transparency</div><p class="val-desc">Clear communication at every stage. No surprises, no hidden costs. You always know exactly where your project stands.</p></div>
+      <div class="val-card" rv data-d="90"><div class="val-n">05</div><div class="val-title">Speed With Precision</div><p class="val-desc">We move fast without cutting corners. Deadlines are respected, quality is non-negotiable, and delivery is always on time.</p></div>
+      <div class="val-card" rv data-d="180"><div class="val-n">06</div><div class="val-title">Global Standard, Local Heart</div><p class="val-desc">Headquartered in Lagos, operating globally. World-class capability with the cultural intelligence that truly connects.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" style="background:var(--ink);">
+  <div class="wrap">
+    <div rv><div class="eyebrow">The People</div><h2 class="display-md">Meet the<br/><em>team</em></h2></div>
+    <div class="team-grid">
+      <div class="team-card" rv data-d="0"><div class="team-av"><canvas class="team-cv" id="ta1" data-init="CO" data-c1="#C9A227" data-bg="#111120"></canvas></div><div class="team-info"><div class="team-name">Chukwuemeka Obi</div><div class="team-role">Founder &amp; Creative Director</div><p class="team-bio">10+ years in brand design and digital strategy. Visionary behind Inox Toptech's creative philosophy.</p></div></div>
+      <div class="team-card" rv data-d="80"><div class="team-av"><canvas class="team-cv" id="ta2" data-init="AN" data-c1="#3DBFB8" data-bg="#091820"></canvas></div><div class="team-info"><div class="team-name">Amaka Nwosu</div><div class="team-role">Head of Development</div><p class="team-bio">Full-stack engineer with expertise in React, Node.js, and mobile development across iOS and Android.</p></div></div>
+      <div class="team-card" rv data-d="160"><div class="team-av"><canvas class="team-cv" id="ta3" data-init="TA" data-c1="#C9A227" data-bg="#18130A"></canvas></div><div class="team-info"><div class="team-name">Tunde Adeyemi</div><div class="team-role">Lead Brand Strategist</div><p class="team-bio">Former strategy director at two top-tier agencies. Specialises in brand positioning and identity systems.</p></div></div>
+      <div class="team-card" rv data-d="240"><div class="team-av"><canvas class="team-cv" id="ta4" data-init="IE" data-c1="#8B6FD4" data-bg="#100D1A"></canvas></div><div class="team-info"><div class="team-name">Ifeoma Eze</div><div class="team-role">VA Operations Manager</div><p class="team-bio">Oversees our global virtual assistance division, ensuring every client gets the right talent at the right time.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section" style="background:var(--ink-2);">
+  <div class="wrap">
+    <div rv><div class="eyebrow">Our Journey</div><h2 class="display-md">How far<br/><em>we've come</em></h2></div>
+    <div class="tl-wrap" rv data-d="160">
+      <div class="tl-item"><div class="tl-dot"></div><span class="tl-year">2020</span><div class="tl-title">Founded in Lagos</div><p class="tl-desc">Inox Toptech launched as a boutique design studio with three creatives and a bold mission to deliver world-class work from Africa.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><span class="tl-year">2021</span><div class="tl-title">Digital Division Launched</div><p class="tl-desc">Expanded into web and mobile development. Delivered our first 50 projects and onboarded clients from the UK and USA.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><span class="tl-year">2022</span><div class="tl-title">Virtual Assistance Division</div><p class="tl-desc">Launched our VA division in response to global demand. Within 12 months, deployed over 50 virtual assistants across 10 countries.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><span class="tl-year">2023</span><div class="tl-title">250+ Projects Milestone</div><p class="tl-desc">Crossed the 250-project milestone. Grew the team to 20+ creatives, developers, and strategists operating globally.</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><span class="tl-year">2024 — Present</span><div class="tl-title">World-Class Agency Status</div><p class="tl-desc">500+ projects delivered. Recognised as one of West Africa's leading full-service creative and digital agencies. Building the next chapter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section" style="background:var(--ink-3);">
+  <div class="wrap">
+    <div rv><div class="eyebrow">Why Choose Us</div><h2 class="display-md">The Inox<br/><em>Difference</em></h2></div>
+    <div class="why-grid">
+      <div class="why-item" rv data-d="0"><div class="why-glyph">&#8734;</div><div class="why-title">Unlimited Revisions</div><p class="why-desc">We iterate until your satisfaction is absolute. No hidden revision fees, no compromises.</p></div>
+      <div class="why-item" rv data-d="80"><div class="why-glyph">&#9670;</div><div class="why-title">End-to-End Expertise</div><p class="why-desc">From brand strategy to development to virtual talent — everything you need, in one place.</p></div>
+      <div class="why-item" rv data-d="160"><div class="why-glyph">&#9650;</div><div class="why-title">Proven Track Record</div><p class="why-desc">500+ successful projects. A 98% client satisfaction rate. Results speak louder than promises.</p></div>
+      <div class="why-item" rv data-d="240"><div class="why-glyph">&#10022;</div><div class="why-title">Global Perspective</div><p class="why-desc">We bring international creative standards and cultural intelligence to every single brief.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-cta">
+  <div class="eyebrow" style="justify-content:center;" rv>Join Our Story</div>
+  <h2 class="about-cta-title" rv data-d="80">Let's create something<br/><em>memorable together</em></h2>
+  <p style="color:var(--chalk-2);max-width:430px;margin:.8rem auto 2.5rem;line-height:1.78;font-size:.92rem;font-weight:300;" rv data-d="160">Whether you're a startup finding your voice or an established brand ready to evolve — we're the partner you've been looking for.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;" rv data-d="240">
+    <a href="contact.html" class="btn btn-gold">Start a Project <span class="btn-arr">&#8594;</span></a>
+    <a href="services.html" class="btn btn-ghost">Explore Services</a>
+  </div>
+</section>
+
+<footer class="footer"><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><img src="logo.png" alt="Inox Toptech" style="height:46px;"/><p>A world-class creative and digital agency. We brand, build, and support businesses that demand excellence.</p><div class="footer-socials"><a href="#" class="soc">X</a><a href="#" class="soc">in</a><a href="#" class="soc">IG</a><a href="#" class="soc">YT</a></div></div><div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Web Development</a></li><li><a href="services.html">Mobile Apps</a></li><li><a href="services.html">Logo &amp; Branding</a></li><li><a href="services.html">Print Design</a></li></ul></div><div class="footer-col"><h4>Virtual Assist</h4><ul><li><a href="virtual.html">Administrative VA</a></li><li><a href="virtual.html">Customer Service</a></li><li><a href="virtual.html">Social Media VA</a></li><li><a href="virtual.html">Research &amp; Data</a></li></ul></div><div class="footer-col"><h4>Get In Touch</h4><div class="fc-row"><span class="fc-key">Email</span><span>hello@inoxtoptech.com</span></div><div class="fc-row"><span class="fc-key">WhatsApp</span><span>+234 800 000 0000</span></div><div class="fc-row"><span class="fc-key">Location</span><span>Lagos, Nigeria</span></div><div style="margin-top:1.6rem;"><a href="contact.html" class="btn btn-gold" style="font-size:.68rem;padding:.65rem 1.5rem;">Get a Free Quote</a></div></div></div><div class="footer-bottom"><p class="footer-copy">© 2025 <strong>Inox Toptech</strong>. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div></div></footer>
+
+<!-- STORY CANVAS -->
+<script>
+(function(){
+  const cv=document.getElementById('stCv');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  function resize(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;}
+  resize();const ro=new ResizeObserver(resize);ro.observe(cv);
+  let t=0;
+  function draw(){
+    const W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,'#111120');bg.addColorStop(1,'#06060E');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    const cx=W*.5,cy=H*.4;
+    // rings
+    for(let i=0;i<5;i++){
+      const r=55+i*48,rot=t*.003*(i%2===0?1:-1);
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
+      ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*(1.3+i*.12));
+      ctx.strokeStyle=i%2===0?`rgba(201,162,39,${.16-i*.02})`:`rgba(61,191,184,${.12-i*.018})`;
+      ctx.lineWidth=1;ctx.stroke();ctx.restore();
+    }
+    // dots orbit
+    for(let i=0;i<20;i++){
+      const a=(i/20)*Math.PI*2+t*.012;
+      const r=90+Math.sin(t*.008+i)*.22*90;
+      const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;
+      ctx.beginPath();ctx.arc(px,py,1.4,0,Math.PI*2);
+      ctx.fillStyle=i%3===0?`rgba(201,162,39,.7)`:`rgba(61,191,184,.55)`;ctx.fill();
+    }
+    // flowing lines
+    for(let j=0;j<5;j++){
+      ctx.beginPath();ctx.moveTo(0,H*(.32+j*.12));
+      ctx.bezierCurveTo(W*.3,H*(.28+j*.11+Math.sin(t*.005+j)*.04),W*.7,H*(.36+j*.1+Math.cos(t*.004+j)*.04),W,H*(.3+j*.12));
+      ctx.strokeStyle=`rgba(201,162,39,${.04+j*.008})`;ctx.lineWidth=.8;ctx.stroke();
+    }
+    // ghost type
+    ctx.font=`300 ${W*.32}px 'Cormorant Garamond',serif`;
+    ctx.fillStyle='rgba(201,162,39,.06)';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('IT',cx,cy);
+    // label
+    ctx.font='700 10px "Syne",sans-serif';
+    ctx.fillStyle='rgba(201,162,39,.2)';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.fillText('EST. 2020 · LAGOS · GLOBAL',W*.07,H*.9);
+    // vignette
+    const g=ctx.createRadialGradient(cx,cy*.9,0,cx,cy,Math.max(W,H)*.65);
+    g.addColorStop(.35,'transparent');g.addColorStop(1,'rgba(6,6,14,.65)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// TEAM AVATARS
+document.querySelectorAll('.team-cv').forEach(cv=>{
+  const ctx=cv.getContext('2d');
+  const init=cv.dataset.init||'?';
+  const c1=cv.dataset.c1||'#C9A227';
+  const bg=cv.dataset.bg||'#111120';
+  function r2a(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return`rgba(${r},${g},${b},${a})`;}
+  function resize(){
+    cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
+    const W=cv.width,H=cv.height;
+    const gr=ctx.createLinearGradient(0,0,W,H);
+    gr.addColorStop(0,bg);gr.addColorStop(1,'#06060E');
+    ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    // grid
+    ctx.strokeStyle=r2a(c1,.04);ctx.lineWidth=.5;
+    for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    // circle
+    ctx.beginPath();ctx.arc(W*.5,H*.42,Math.min(W,H)*.3,0,Math.PI*2);
+    ctx.strokeStyle=r2a(c1,.22);ctx.lineWidth=1;ctx.stroke();
+    // initials
+    ctx.font=`300 ${Math.min(W,H)*.24}px 'Cormorant Garamond',serif`;
+    ctx.fillStyle=r2a(c1,.8);ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(init,W*.5,H*.42);
+    // bottom line
+    ctx.font='600 9px "Syne",sans-serif';
+    ctx.fillStyle=r2a(c1,.25);ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    ctx.fillText('INOX TOPTECH',W*.5,H*.88);
+    // vignette
+    const g=ctx.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,Math.max(W,H)*.6);
+    g.addColorStop(.3,'transparent');g.addColorStop(1,'rgba(6,6,14,.6)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+  resize();const ro=new ResizeObserver(resize);ro.observe(cv);
+});
+</script>
+
+<script src="global.js"></script>
+</body>
+</html>
